@@ -1,11 +1,20 @@
 # Conteúdo das 4 landings. Links de convite ficam em LINKS (preencher/atualizar aqui).
 LINKS = {
-    "gol": "",
-    "civic": "",
-    "strada": "",
-    "onix": "",
+    "gol": "https://chat.whatsapp.com/IDjzHfoKbLe3tquur7dFLv",
+    "civic": "https://chat.whatsapp.com/H3apXvNx7eYEbVts2ca18v",
+    "strada": "https://chat.whatsapp.com/DXHCbeUQ4rk6M2qPjgAp8v",
+    "onix": "https://chat.whatsapp.com/BUqjoQ1OQ0hDGVHprLnYpl",
 }
-PIXEL = {"strada": "1828582715034769"}  # id do pixel Meta por site (sem id = sem pixel)
+# Fotos reais (Wikimedia Commons, licenças livres com crédito). (arquivo no Commons, autor, licença, legenda)
+FOTOS = {
+    "gol": [("Volkswagen Gol 1.6 MSi Comfortline 2017.jpg", "RL GNZLZ", "CC BY-SA 2.0", "Gol")],
+    "civic": [("2016 Honda Civic VTi sedan (2017-11-18) 01.jpg", "EurovisionNim", "CC BY-SA 4.0", "Civic G10")],
+    "strada": [("Fiat Strada 2020 Volcano in Montevideo (front).jpg", "NaBUru38", "CC BY-SA 4.0", "Nova Strada"),
+               ("Fiat Toro 2018 in Punta del Este (front) 01.jpg", "NaBUru38", "CC BY-SA 4.0", "Toro")],
+    "onix": [("2021 Chevrolet Onix Sedan 1.0 Premier Turbo (Colombia) front view.png", "Autosdeprimera", "CC BY 3.0", "Onix Plus"),
+             ("Chevrolet Prisma in Santiago, Chile.JPG", "Viva Chile!", "CC BY-SA 3.0", "Prisma")],
+}
+PIXEL = {"gol": "2098517334131611", "civic": "4613390775541484", "strada": "1828582715034769", "onix": "1828069815090090"}  # id do pixel Meta por site (sem id = sem pixel)
 
 SITES = {
  "gol": dict(

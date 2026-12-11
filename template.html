@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="preload" as="image" href="assets/logo.webp">
+<link rel="preload" as="image" href="assets/%%FOTO1%%">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +58,16 @@ section{padding:clamp(64px,9vw,112px) 0;position:relative}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(36px,5vw,58px);font-weight:900;font-style:italic;text-transform:uppercase;margin:6px 0 18px}
 .hero .lead{margin-bottom:28px}
+.photo-stage{position:relative;justify-self:center;width:min(580px,100%);aspect-ratio:5/4}
+.ph{position:absolute;margin:0;border-radius:24px;overflow:hidden;background:var(--bg2);box-shadow:0 30px 60px -20px rgba(0,0,0,.75)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:12px;bottom:12px;font:800 italic 13px/1 Archivo,Inter;text-transform:uppercase;letter-spacing:.04em;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);padding:8px 11px;border-radius:9px;border-left:3px solid var(--ac)}
+.ph1 figcaption{bottom:auto;top:12px}
+.ph1{inset:2% 0 14% 4%;transform:rotate(-1.5deg);outline:3px solid var(--ac);outline-offset:-3px}
+.duo .ph1{inset:0 0 30% 10%}
+.ph2{left:0;bottom:2%;width:56%;aspect-ratio:4/3;transform:rotate(2.5deg);border:5px solid var(--bg)}
+.photo-stage .badge{position:absolute;right:-2%;bottom:-2%;width:30%;height:auto;aspect-ratio:1;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6));animation:float 6s ease-in-out infinite}
+.ph.off img{display:none}.ph.off{background:linear-gradient(135deg,var(--bg2),color-mix(in srgb,var(--ac) 30%,var(--bg2)))}
 .logo-stage{position:relative;justify-self:center;width:min(460px,86vw);aspect-ratio:1}
 .logo-stage img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55));animation:float 6s ease-in-out infinite}
 .logo-stage:before{content:"";position:absolute;inset:6%;border-radius:50%;border:2px dashed color-mix(in srgb,var(--ac) 50%,transparent);animation:spin 40s linear infinite}
@@ -169,14 +179,14 @@ footer b{color:var(--tx)}
 .modal{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);padding:16px}
 .modal.on{display:flex;animation:fade .2s}
 .sheet{background:var(--bg2);border:1px solid var(--li);border-radius:24px;padding:28px 24px 22px;width:min(440px,100%);text-align:center;position:relative;animation:up .3s}
-.sheet img{width:96px;margin:-70px auto 10px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.6))}
+.sheet>img{width:96px;height:auto;margin:-70px auto 10px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.6))}
 .sheet h3{font-size:24px;font-weight:900;font-style:italic;text-transform:uppercase;margin-bottom:8px}
 .sheet p{color:var(--mu);margin-bottom:18px}
 .sheet .row{display:grid;gap:10px}
 .sheet .x{position:absolute;right:12px;top:10px;border:0;background:none;color:var(--mu);font-size:26px;cursor:pointer;width:40px;height:40px}
 .sheet .alt{display:none;margin-top:14px;text-align:left;gap:8px}
 .sheet .alt.on{display:grid}
-.sheet .alt .outro{padding:8px 12px 8px 8px}.sheet .alt .outro img{width:40px;height:40px}
+.sheet .alt .outro{padding:8px 12px 8px 8px;text-align:left}.sheet .alt .outro img{width:40px;height:40px}
 @keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:0}}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
@@ -184,7 +194,7 @@ footer b{color:var(--tx)}
 @media (max-width:899px){
  .hero{padding:78px 0 64px}.hero .wrap,.sel-grid,.ex,.compat{grid-template-columns:1fr}
  .hero .wrap{gap:10px;text-align:center}.hero .lead{margin-inline:auto}.hero .trust{justify-content:center}
- .logo-stage{order:-1;width:min(300px,74vw)}.speed{display:none}
+ .photo-stage{order:-1;width:min(440px,100%);margin-bottom:18px}.speed{display:none}
  .pilares,.how{grid-template-columns:1fr}.pilares{margin-top:-20px}
  .cats{grid-template-columns:1fr 1fr}.outros{grid-template-columns:1fr}
  .ex .phone{order:2}
@@ -210,7 +220,7 @@ footer b{color:var(--tx)}
    <a class="btn js-join" href="%%LINK%%" data-pos="hero">%%WA_SVG%% Entrar no grupo grátis</a>
    <div class="trust"><span><b>✓</b> 100% gratuito</span><span><b>✓</b> Só admins postam</span><span><b>✓</b> Sai quando quiser</span></div>
   </div>
-  <div class="logo-stage"><div class="speed"><i></i><i></i><i></i></div><img src="assets/logo.webp" width="560" height="560" alt="Logo %%NOME%%"></div>
+  <div class="photo-stage%%DUO_CLASS%%"><div class="speed"><i></i><i></i><i></i></div>%%FOTOS_HTML%%<img class="badge" src="assets/logo.webp" width="560" height="560" alt="Logo %%NOME%%"></div>
  </div>
 </section>
 
@@ -334,6 +344,7 @@ footer b{color:var(--tx)}
 <footer><div class="wrap">
  <div><b>%%NOME%%</b> · uma comunidade Oferta do Rafa.</div>
  <div>Grupo independente, sem ligação com a %%OFICIAL%%. Nomes de modelos e marcas são usados só para indicar compatibilidade e pertencem aos seus donos. Somos afiliados do Mercado Livre: os links podem gerar comissão, sem custo adicional pra você. Preços e disponibilidade podem mudar a qualquer momento; confira no anúncio antes de comprar.</div>
+ <div style="font-size:12px">%%CREDITOS%%</div>
  <div>© <span id="ano">2026</span> Oferta do Rafa</div>
 </div></footer>
 
@@ -344,12 +355,12 @@ footer b{color:var(--tx)}
   <button class="x" type="button" aria-label="Fechar" data-close>×</button>
   <img src="assets/logo.webp" alt="">
   <h3 id="mt">Você tem %%CARRO_ART%%?</h3>
-  <p>As ofertas do grupo são escolhidas pra esses modelos.</p>
-  <div class="row">
-   <a class="btn js-join" href="%%LINK%%" data-pos="popup">%%WA_SVG%% Tenho! Quero entrar</a>
-   <button class="btn ghost" type="button" id="naoTenho">Meu carro é outro</button>
+  <p id="msub">As ofertas do grupo são escolhidas pra esses modelos.</p>
+  <div class="row" id="perg">
+   <a class="btn" id="sim" href="%%LINK%%" target="_blank" rel="noopener">✅ Sim, tenho!</a>
+   <button class="btn ghost" type="button" id="nao">Não tenho</button>
   </div>
-  <div class="alt" id="alt">%%OUTROS%%</div>
+  <div class="alt" id="alt"><p style="margin:0 0 4px;color:var(--mu);font-size:14px">Tem outro carro? Veja os grupos dele:</p>%%OUTROS%%<a class="btn ghost" id="mesmo" href="%%LINK%%" target="_blank" rel="noopener" style="margin-top:6px">Quero entrar mesmo assim</a></div>
  </div>
 </div>
 
@@ -360,12 +371,18 @@ var DADOS=%%DADOS_JSON%%;
  var LINK=%%LINK_JSON%%, SITE=%%SUB_JSON%%;
  function track(ev,p){try{if(window.fbq)fbq('track',ev,p||{})}catch(e){}}
  $('#ano').textContent=new Date().getFullYear();
- // cliques no grupo
- $$('.js-join').forEach(function(a){
-  if(!LINK){a.addEventListener('click',function(e){e.preventDefault();alert('Link do grupo em atualização. Tente de novo em instantes.')});return}
-  a.setAttribute('target','_blank');a.setAttribute('rel','noopener');
-  a.addEventListener('click',function(){track('Lead',{content_name:SITE,content_category:a.dataset.pos||''})});
- });
+ function custom(ev,p){try{if(window.fbq)fbq('trackCustom',ev,p||{})}catch(e){}}
+ var modal=$('#modal'),origem='';
+ function abre(o){origem=o||'';$('#alt').classList.remove('on');$('#perg').style.display='';$('#msub').style.display='';modal.classList.add('on')}
+ function fecha(){modal.classList.remove('on')}
+ // todo botão de entrar abre a pergunta; o Lead só dispara no "Sim"
+ $$('.js-join').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();custom('CliqueEntrar',{site:SITE,origem:a.dataset.pos||''});abre(a.dataset.pos)})});
+ $('#sim').addEventListener('click',function(e){if(!LINK){e.preventDefault();return}track('Lead',{content_name:SITE,content_category:origem});custom('TemCarro',{site:SITE,origem:origem});setTimeout(fecha,300)});
+ $('#nao').addEventListener('click',function(){custom('NaoTemCarro',{site:SITE,origem:origem});$('#perg').style.display='none';$('#msub').style.display='none';$('#alt').classList.add('on')});
+ $('#mesmo').addEventListener('click',function(e){if(!LINK){e.preventDefault();return}custom('EntrouSemCarro',{site:SITE});setTimeout(fecha,300)});
+ modal.addEventListener('click',function(e){if(e.target===modal||e.target.hasAttribute('data-close'))fecha()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
+ $$('.ph img').forEach(function(i){function off(){i.parentNode.classList.add('off')}i.addEventListener('error',off);if(i.complete&&!i.naturalWidth)off()});
  // seletor de modelo/geração
  var mods=$('#mods'),gens=$('#gens'),ficha=$('#ficha'),escolha={};
  Object.keys(DADOS.modelos).forEach(function(m){
@@ -389,9 +406,9 @@ var DADOS=%%DADOS_JSON%%;
   ficha.innerHTML='<span class="tag">Ficha do seu carro</span><h3>'+m+' '+g[0]+'</h3><div class="anos">'+g[1]+' · '+g[2]+'</div>'+
    '<div class="pick-label">O que mais aparece no grupo</div><ul>'+itens+'</ul>'+
    '<div class="busca">🔎 <code id="bq">'+busca.replace(/\s+/g,' ').trim()+'</code><button type="button" id="cp">Copiar</button></div>'+
-   '<a class="btn js-join2" href="'+(LINK||'#')+'" target="_blank" rel="noopener">'+%%WA_SVG_JSON%%+' Receber ofertas do '+m+'</a>';
+   '<a class="btn js-join2" href="#">'+%%WA_SVG_JSON%%+' Receber ofertas do '+m+'</a>';
   $('#cp').onclick=function(){var t=$('#bq').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('#cp').textContent='Copiado ✓'}).catch(function(){$('#cp').textContent='Selecione e copie'})};
-  var j=$('.js-join2',ficha);j.addEventListener('click',function(e){if(!LINK){e.preventDefault();return}track('Lead',{content_name:SITE,content_category:'ficha',model:m,gen:g[0]})});
+  var j=$('.js-join2',ficha);j.addEventListener('click',function(e){e.preventDefault();custom('CliqueEntrar',{site:SITE,origem:'ficha',modelo:m+' '+g[0]});abre('ficha')});
   try{localStorage.setItem('carro_'+SITE,JSON.stringify({m:m,g:g[0]}))}catch(e){}
   track('ViewContent',{content_name:SITE+' ficha',content_category:m+' '+g[0]});
  }
@@ -408,16 +425,8 @@ var DADOS=%%DADOS_JSON%%;
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
   $$('.reveal').forEach(function(el){io.observe(el)});
  }else{$$('.reveal').forEach(function(el){el.classList.add('in')})}
- // pop-up (1x por sessão, depois de 18s ou 55% de rolagem)
- var modal=$('#modal'),shown=false;
- function abre(){if(shown)return;shown=true;try{if(sessionStorage.getItem('pop_'+SITE))return;sessionStorage.setItem('pop_'+SITE,1)}catch(e){}modal.classList.add('on')}
- function fecha(){modal.classList.remove('on')}
- setTimeout(abre,18000);
- window.addEventListener('scroll',function(){if(scrollY/(document.body.scrollHeight-innerHeight)>.55)abre()},{passive:true});
- modal.addEventListener('click',function(e){if(e.target===modal||e.target.hasAttribute('data-close'))fecha()});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
- $('#naoTenho').onclick=function(){$('#alt').classList.add('on');this.style.display='none'};
- $$('.js-join',modal).forEach(function(a){a.addEventListener('click',fecha)});
+ // pergunta automática 1x por sessão (aos 60% da rolagem); o Lead continua só no "Sim"
+ var auto=false;window.addEventListener('scroll',function(){if(auto)return;if(scrollY/(document.body.scrollHeight-innerHeight)>.6){auto=true;try{if(sessionStorage.getItem('pop_'+SITE))return;sessionStorage.setItem('pop_'+SITE,1)}catch(e){}if(!modal.classList.contains('on'))abre('auto')}},{passive:true});
 })();
 </script>
 </body>

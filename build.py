@@ -1,6 +1,7 @@
 import json, os, html
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-from sites import SITES, LINKS, PIXEL
+from sites import SITES, LINKS, PIXEL, FOTOS
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
@@ -82,6 +83,14 @@ def main():
         pil = "".join(f'<div class="pilar reveal"><div class="ic">{i}</div><div><h3>{t}</h3><p>{p}</p></div></div>' for i, t, p in s["pilares"])
         cats = "".join(f'<div class="cat reveal"><div class="ic">{i}</div><h3>{t}</h3><ul>' + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>" for i, t, items in s["cats"])
         link = LINKS.get(key, "")
+        fotos = FOTOS[key]; figs = []; creds = []; manifest = []
+        for n, (arq, autor, lic, leg) in enumerate(fotos, 1):
+            ext = ".png" if arq.lower().endswith(".png") else ".jpg"
+            dest = f"carro-{n}{ext}"
+            manifest.append(f"{dest}|{arq}")
+            figs.append(f'<figure class="ph ph{n}"><img src="assets/{dest}" alt="{html.escape(leg)}" {"fetchpriority=\"high\"" if n == 1 else "loading=\"lazy\""}><figcaption>{html.escape(leg)}</figcaption></figure>')
+            creds.append(f'<a href="https://commons.wikimedia.org/wiki/File:{quote(arq.replace(" ", "_"))}" rel="noopener" target="_blank">{html.escape(leg)}: {html.escape(autor)}</a> ({lic})')
+        open(os.path.join(d, "fotos.txt"), "w").write("\n".join(manifest) + "\n")
         pixel = ""
         px = PIXEL.get(key, "")
         if px:
@@ -100,7 +109,8 @@ def main():
             "FAQ_Q": s["faq_extra"][0], "FAQ_A": s["faq_extra"][1], "OFICIAL": s["oficial"],
             "LINK": html.escape(link or "#"), "LINK_JSON": json.dumps(link), "SUB_JSON": json.dumps(key),
             "DADOS_JSON": json.dumps(dados, ensure_ascii=False), "WA_SVG_JSON": json.dumps(WA), "WA_SVG": WA,
-            "PIXEL_HEAD": pixel,
+            "PIXEL_HEAD": pixel, "FOTOS_HTML": "".join(figs), "DUO_CLASS": " duo" if len(fotos) > 1 else "",
+            "FOTO1": manifest[0].split("|")[0], "CREDITOS": "Fotos: " + "; ".join(creds) + ", via Wikimedia Commons.",
         }
         out = T
         for k, v in rep.items():

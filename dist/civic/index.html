@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="preload" as="image" href="assets/logo.webp">
+<link rel="preload" as="image" href="assets/carro-1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +58,16 @@ section{padding:clamp(64px,9vw,112px) 0;position:relative}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(36px,5vw,58px);font-weight:900;font-style:italic;text-transform:uppercase;margin:6px 0 18px}
 .hero .lead{margin-bottom:28px}
+.photo-stage{position:relative;justify-self:center;width:min(580px,100%);aspect-ratio:5/4}
+.ph{position:absolute;margin:0;border-radius:24px;overflow:hidden;background:var(--bg2);box-shadow:0 30px 60px -20px rgba(0,0,0,.75)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:12px;bottom:12px;font:800 italic 13px/1 Archivo,Inter;text-transform:uppercase;letter-spacing:.04em;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);padding:8px 11px;border-radius:9px;border-left:3px solid var(--ac)}
+.ph1 figcaption{bottom:auto;top:12px}
+.ph1{inset:2% 0 14% 4%;transform:rotate(-1.5deg);outline:3px solid var(--ac);outline-offset:-3px}
+.duo .ph1{inset:0 0 30% 10%}
+.ph2{left:0;bottom:2%;width:56%;aspect-ratio:4/3;transform:rotate(2.5deg);border:5px solid var(--bg)}
+.photo-stage .badge{position:absolute;right:-2%;bottom:-2%;width:30%;height:auto;aspect-ratio:1;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6));animation:float 6s ease-in-out infinite}
+.ph.off img{display:none}.ph.off{background:linear-gradient(135deg,var(--bg2),color-mix(in srgb,var(--ac) 30%,var(--bg2)))}
 .logo-stage{position:relative;justify-self:center;width:min(460px,86vw);aspect-ratio:1}
 .logo-stage img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55));animation:float 6s ease-in-out infinite}
 .logo-stage:before{content:"";position:absolute;inset:6%;border-radius:50%;border:2px dashed color-mix(in srgb,var(--ac) 50%,transparent);animation:spin 40s linear infinite}
@@ -169,14 +179,14 @@ footer b{color:var(--tx)}
 .modal{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);padding:16px}
 .modal.on{display:flex;animation:fade .2s}
 .sheet{background:var(--bg2);border:1px solid var(--li);border-radius:24px;padding:28px 24px 22px;width:min(440px,100%);text-align:center;position:relative;animation:up .3s}
-.sheet img{width:96px;margin:-70px auto 10px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.6))}
+.sheet>img{width:96px;height:auto;margin:-70px auto 10px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.6))}
 .sheet h3{font-size:24px;font-weight:900;font-style:italic;text-transform:uppercase;margin-bottom:8px}
 .sheet p{color:var(--mu);margin-bottom:18px}
 .sheet .row{display:grid;gap:10px}
 .sheet .x{position:absolute;right:12px;top:10px;border:0;background:none;color:var(--mu);font-size:26px;cursor:pointer;width:40px;height:40px}
 .sheet .alt{display:none;margin-top:14px;text-align:left;gap:8px}
 .sheet .alt.on{display:grid}
-.sheet .alt .outro{padding:8px 12px 8px 8px}.sheet .alt .outro img{width:40px;height:40px}
+.sheet .alt .outro{padding:8px 12px 8px 8px;text-align:left}.sheet .alt .outro img{width:40px;height:40px}
 @keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:0}}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
@@ -184,7 +194,7 @@ footer b{color:var(--tx)}
 @media (max-width:899px){
  .hero{padding:78px 0 64px}.hero .wrap,.sel-grid,.ex,.compat{grid-template-columns:1fr}
  .hero .wrap{gap:10px;text-align:center}.hero .lead{margin-inline:auto}.hero .trust{justify-content:center}
- .logo-stage{order:-1;width:min(300px,74vw)}.speed{display:none}
+ .photo-stage{order:-1;width:min(440px,100%);margin-bottom:18px}.speed{display:none}
  .pilares,.how{grid-template-columns:1fr}.pilares{margin-top:-20px}
  .cats{grid-template-columns:1fr 1fr}.outros{grid-template-columns:1fr}
  .ex .phone{order:2}
@@ -192,12 +202,12 @@ footer b{color:var(--tx)}
 @media (max-width:520px){.cats{grid-template-columns:1fr}.btn{width:100%;font-size:16px;padding:18px 20px}.hero h1{font-size:clamp(32px,9.4vw,42px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
-
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','4613390775541484');fbq('track','PageView');</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4613390775541484&ev=PageView&noscript=1" alt=""></noscript>
 </head>
 <body>
 <header class="top"><div class="wrap">
  <a class="brand" href="https://ofertadorafa.com.br/">Oferta do <b>Rafa</b></a>
- <a class="mini js-join" href="#" data-pos="topo">Entrar no grupo</a>
+ <a class="mini js-join" href="https://chat.whatsapp.com/H3apXvNx7eYEbVts2ca18v" data-pos="topo">Entrar no grupo</a>
 </div></header>
 
 <main>
@@ -207,10 +217,10 @@ footer b{color:var(--tx)}
    <span class="kicker">Grupo grátis no WhatsApp</span>
    <h1>Upgrades, peças e acessórios pro seu <em>Civic</em> com desconto de verdade</h1>
    <p class="lead">Para quem sabe que um Civic é muito mais que um carro. Ofertas e cupons do Mercado Livre do G8 ao G11, direto no seu WhatsApp.</p>
-   <a class="btn js-join" href="#" data-pos="hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg> Entrar no grupo grátis</a>
+   <a class="btn js-join" href="https://chat.whatsapp.com/H3apXvNx7eYEbVts2ca18v" data-pos="hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg> Entrar no grupo grátis</a>
    <div class="trust"><span><b>✓</b> 100% gratuito</span><span><b>✓</b> Só admins postam</span><span><b>✓</b> Sai quando quiser</span></div>
   </div>
-  <div class="logo-stage"><div class="speed"><i></i><i></i><i></i></div><img src="assets/logo.webp" width="560" height="560" alt="Logo Achadinhos Honda Civic"></div>
+  <div class="photo-stage"><div class="speed"><i></i><i></i><i></i></div><figure class="ph ph1"><img src="assets/carro-1.jpg" alt="Civic G10" fetchpriority="high"><figcaption>Civic G10</figcaption></figure><img class="badge" src="assets/logo.webp" width="560" height="560" alt="Logo Achadinhos Honda Civic"></div>
  </div>
 </section>
 
@@ -256,7 +266,7 @@ footer b{color:var(--tx)}
     <li><span>🚘</span><div>Modelo e anos indicados no anúncio, pra você conferir</div></li>
     <li><span>🔗</span><div>Link direto pro produto no Mercado Livre</div></li>
    </ul>
-   <a class="btn js-join" href="#" data-pos="exemplo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg> Quero receber</a>
+   <a class="btn js-join" href="https://chat.whatsapp.com/H3apXvNx7eYEbVts2ca18v" data-pos="exemplo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg> Quero receber</a>
   </div>
   <div>
    <div class="phone" aria-hidden="true">
@@ -316,7 +326,7 @@ footer b{color:var(--tx)}
   <img src="assets/logo.webp" width="170" height="170" alt="" loading="lazy">
   <h2>Bora economizar no <em>seu Civic</em>?</h2>
   <p class="lead">Entra no grupo e recebe as melhores ofertas de peças e acessórios do dia.</p>
-  <a class="btn js-join" href="#" data-pos="final"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg> Entrar no grupo grátis</a>
+  <a class="btn js-join" href="https://chat.whatsapp.com/H3apXvNx7eYEbVts2ca18v" data-pos="final"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg> Entrar no grupo grátis</a>
   <div class="trust"><span><b>✓</b> 100% gratuito</span><span><b>✓</b> Só admins postam</span><span><b>✓</b> Sai quando quiser</span></div>
   <div class="share"><button class="btn ghost" id="share" type="button">📤 Mandar pra um amigo que tem um Civic</button></div>
  </div>
@@ -334,22 +344,23 @@ footer b{color:var(--tx)}
 <footer><div class="wrap">
  <div><b>Achadinhos Honda Civic</b> · uma comunidade Oferta do Rafa.</div>
  <div>Grupo independente, sem ligação com a Honda. Nomes de modelos e marcas são usados só para indicar compatibilidade e pertencem aos seus donos. Somos afiliados do Mercado Livre: os links podem gerar comissão, sem custo adicional pra você. Preços e disponibilidade podem mudar a qualquer momento; confira no anúncio antes de comprar.</div>
+ <div style="font-size:12px">Fotos: <a href="https://commons.wikimedia.org/wiki/File:2016_Honda_Civic_VTi_sedan_%282017-11-18%29_01.jpg" rel="noopener" target="_blank">Civic G10: EurovisionNim</a> (CC BY-SA 4.0), via Wikimedia Commons.</div>
  <div>© <span id="ano">2026</span> Oferta do Rafa</div>
 </div></footer>
 
-<div class="sticky" id="sticky"><a class="btn js-join" href="#" data-pos="barra"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg> Entrar no grupo grátis</a></div>
+<div class="sticky" id="sticky"><a class="btn js-join" href="https://chat.whatsapp.com/H3apXvNx7eYEbVts2ca18v" data-pos="barra"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg> Entrar no grupo grátis</a></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
  <div class="sheet">
   <button class="x" type="button" aria-label="Fechar" data-close>×</button>
   <img src="assets/logo.webp" alt="">
   <h3 id="mt">Você tem um Civic?</h3>
-  <p>As ofertas do grupo são escolhidas pra esses modelos.</p>
-  <div class="row">
-   <a class="btn js-join" href="#" data-pos="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg> Tenho! Quero entrar</a>
-   <button class="btn ghost" type="button" id="naoTenho">Meu carro é outro</button>
+  <p id="msub">As ofertas do grupo são escolhidas pra esses modelos.</p>
+  <div class="row" id="perg">
+   <a class="btn" id="sim" href="https://chat.whatsapp.com/H3apXvNx7eYEbVts2ca18v" target="_blank" rel="noopener">✅ Sim, tenho!</a>
+   <button class="btn ghost" type="button" id="nao">Não tenho</button>
   </div>
-  <div class="alt" id="alt"><a class="outro" href="https://gol.ofertadorafa.com.br/"><img src="assets/outro-gol.webp" width="52" height="52" alt="" loading="lazy"><b>Gol, Saveiro &amp; Voyage<small>Grupo de ofertas Volkswagen</small></b></a><a class="outro" href="https://strada.ofertadorafa.com.br/"><img src="assets/outro-strada.webp" width="52" height="52" alt="" loading="lazy"><b>Strada &amp; Toro<small>Grupo de ofertas Fiat</small></b></a><a class="outro" href="https://onix.ofertadorafa.com.br/"><img src="assets/outro-onix.webp" width="52" height="52" alt="" loading="lazy"><b>Onix &amp; Prisma<small>Grupo de ofertas Chevrolet</small></b></a></div>
+  <div class="alt" id="alt"><p style="margin:0 0 4px;color:var(--mu);font-size:14px">Tem outro carro? Veja os grupos dele:</p><a class="outro" href="https://gol.ofertadorafa.com.br/"><img src="assets/outro-gol.webp" width="52" height="52" alt="" loading="lazy"><b>Gol, Saveiro &amp; Voyage<small>Grupo de ofertas Volkswagen</small></b></a><a class="outro" href="https://strada.ofertadorafa.com.br/"><img src="assets/outro-strada.webp" width="52" height="52" alt="" loading="lazy"><b>Strada &amp; Toro<small>Grupo de ofertas Fiat</small></b></a><a class="outro" href="https://onix.ofertadorafa.com.br/"><img src="assets/outro-onix.webp" width="52" height="52" alt="" loading="lazy"><b>Onix &amp; Prisma<small>Grupo de ofertas Chevrolet</small></b></a><a class="btn ghost" id="mesmo" href="https://chat.whatsapp.com/H3apXvNx7eYEbVts2ca18v" target="_blank" rel="noopener" style="margin-top:6px">Quero entrar mesmo assim</a></div>
  </div>
 </div>
 
@@ -357,15 +368,21 @@ footer b{color:var(--tx)}
 var DADOS={"modelos": {"Civic": [["G8 · New Civic", "2007 a 2011", "Civic G8"], ["G9", "2012 a 2016", "Civic G9"], ["G10", "2017 a 2021", "Civic G10"], ["G11", "2023 em diante", "Civic G11 híbrido"]]}, "cats": [["🔥", "Acessórios esportivos", ["Aerofólios e lips", "Pedaleiras e manoplas", "Volantes e capas", "Emblemas e adesivos"]], ["🚘", "Personalização e upgrades", ["Faróis e lanternas LED", "Multimídias e molduras", "Iluminação interna", "Rodas e espaçadores"]], ["🔧", "Peças e manutenção", ["Filtros e óleo", "Pastilhas e discos", "Velas e bobinas", "Suspensão e buchas"]], ["✨", "Estética automotiva", ["Ceras e vitrificadores", "Kits de lavagem a seco", "Películas e protetores", "Aspiradores portáteis"]]], "share": "Achei um grupo grátis de ofertas de peças e acessórios pra Civic 👇"};
 (function(){
  var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
- var LINK="", SITE="civic";
+ var LINK="https://chat.whatsapp.com/H3apXvNx7eYEbVts2ca18v", SITE="civic";
  function track(ev,p){try{if(window.fbq)fbq('track',ev,p||{})}catch(e){}}
  $('#ano').textContent=new Date().getFullYear();
- // cliques no grupo
- $$('.js-join').forEach(function(a){
-  if(!LINK){a.addEventListener('click',function(e){e.preventDefault();alert('Link do grupo em atualização. Tente de novo em instantes.')});return}
-  a.setAttribute('target','_blank');a.setAttribute('rel','noopener');
-  a.addEventListener('click',function(){track('Lead',{content_name:SITE,content_category:a.dataset.pos||''})});
- });
+ function custom(ev,p){try{if(window.fbq)fbq('trackCustom',ev,p||{})}catch(e){}}
+ var modal=$('#modal'),origem='';
+ function abre(o){origem=o||'';$('#alt').classList.remove('on');$('#perg').style.display='';$('#msub').style.display='';modal.classList.add('on')}
+ function fecha(){modal.classList.remove('on')}
+ // todo botão de entrar abre a pergunta; o Lead só dispara no "Sim"
+ $$('.js-join').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();custom('CliqueEntrar',{site:SITE,origem:a.dataset.pos||''});abre(a.dataset.pos)})});
+ $('#sim').addEventListener('click',function(e){if(!LINK){e.preventDefault();return}track('Lead',{content_name:SITE,content_category:origem});custom('TemCarro',{site:SITE,origem:origem});setTimeout(fecha,300)});
+ $('#nao').addEventListener('click',function(){custom('NaoTemCarro',{site:SITE,origem:origem});$('#perg').style.display='none';$('#msub').style.display='none';$('#alt').classList.add('on')});
+ $('#mesmo').addEventListener('click',function(e){if(!LINK){e.preventDefault();return}custom('EntrouSemCarro',{site:SITE});setTimeout(fecha,300)});
+ modal.addEventListener('click',function(e){if(e.target===modal||e.target.hasAttribute('data-close'))fecha()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
+ $$('.ph img').forEach(function(i){function off(){i.parentNode.classList.add('off')}i.addEventListener('error',off);if(i.complete&&!i.naturalWidth)off()});
  // seletor de modelo/geração
  var mods=$('#mods'),gens=$('#gens'),ficha=$('#ficha'),escolha={};
  Object.keys(DADOS.modelos).forEach(function(m){
@@ -389,9 +406,9 @@ var DADOS={"modelos": {"Civic": [["G8 · New Civic", "2007 a 2011", "Civic G8"],
   ficha.innerHTML='<span class="tag">Ficha do seu carro</span><h3>'+m+' '+g[0]+'</h3><div class="anos">'+g[1]+' · '+g[2]+'</div>'+
    '<div class="pick-label">O que mais aparece no grupo</div><ul>'+itens+'</ul>'+
    '<div class="busca">🔎 <code id="bq">'+busca.replace(/\s+/g,' ').trim()+'</code><button type="button" id="cp">Copiar</button></div>'+
-   '<a class="btn js-join2" href="'+(LINK||'#')+'" target="_blank" rel="noopener">'+"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z\"/></svg>"+' Receber ofertas do '+m+'</a>';
+   '<a class="btn js-join2" href="#">'+"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z\"/></svg>"+' Receber ofertas do '+m+'</a>';
   $('#cp').onclick=function(){var t=$('#bq').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('#cp').textContent='Copiado ✓'}).catch(function(){$('#cp').textContent='Selecione e copie'})};
-  var j=$('.js-join2',ficha);j.addEventListener('click',function(e){if(!LINK){e.preventDefault();return}track('Lead',{content_name:SITE,content_category:'ficha',model:m,gen:g[0]})});
+  var j=$('.js-join2',ficha);j.addEventListener('click',function(e){e.preventDefault();custom('CliqueEntrar',{site:SITE,origem:'ficha',modelo:m+' '+g[0]});abre('ficha')});
   try{localStorage.setItem('carro_'+SITE,JSON.stringify({m:m,g:g[0]}))}catch(e){}
   track('ViewContent',{content_name:SITE+' ficha',content_category:m+' '+g[0]});
  }
@@ -408,16 +425,8 @@ var DADOS={"modelos": {"Civic": [["G8 · New Civic", "2007 a 2011", "Civic G8"],
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
   $$('.reveal').forEach(function(el){io.observe(el)});
  }else{$$('.reveal').forEach(function(el){el.classList.add('in')})}
- // pop-up (1x por sessão, depois de 18s ou 55% de rolagem)
- var modal=$('#modal'),shown=false;
- function abre(){if(shown)return;shown=true;try{if(sessionStorage.getItem('pop_'+SITE))return;sessionStorage.setItem('pop_'+SITE,1)}catch(e){}modal.classList.add('on')}
- function fecha(){modal.classList.remove('on')}
- setTimeout(abre,18000);
- window.addEventListener('scroll',function(){if(scrollY/(document.body.scrollHeight-innerHeight)>.55)abre()},{passive:true});
- modal.addEventListener('click',function(e){if(e.target===modal||e.target.hasAttribute('data-close'))fecha()});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
- $('#naoTenho').onclick=function(){$('#alt').classList.add('on');this.style.display='none'};
- $$('.js-join',modal).forEach(function(a){a.addEventListener('click',fecha)});
+ // pergunta automática 1x por sessão (aos 60% da rolagem); o Lead continua só no "Sim"
+ var auto=false;window.addEventListener('scroll',function(){if(auto)return;if(scrollY/(document.body.scrollHeight-innerHeight)>.6){auto=true;try{if(sessionStorage.getItem('pop_'+SITE))return;sessionStorage.setItem('pop_'+SITE,1)}catch(e){}if(!modal.classList.contains('on'))abre('auto')}},{passive:true});
 })();
 </script>
 </body>
