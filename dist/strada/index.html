@@ -375,11 +375,11 @@ var DADOS={"modelos": {"Strada": [["1ª geração", "1998 a 2020", "Strada até 
  var modal=$('#modal'),origem='';
  function abre(o){origem=o||'';$('#alt').classList.remove('on');$('#perg').style.display='';$('#msub').style.display='';modal.classList.add('on')}
  function fecha(){modal.classList.remove('on')}
- // todo botão de entrar abre a pergunta; o Lead só dispara no "Sim"
+ // todo botão de entrar abre a pergunta (barreira); o Lead dispara no "Sim" e no "entrar mesmo assim"
  $$('.js-join').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();custom('CliqueEntrar',{site:SITE,origem:a.dataset.pos||''});abre(a.dataset.pos)})});
  $('#sim').addEventListener('click',function(e){if(!LINK){e.preventDefault();return}track('Lead',{content_name:SITE,content_category:origem});custom('TemCarro',{site:SITE,origem:origem});setTimeout(fecha,300)});
  $('#nao').addEventListener('click',function(){custom('NaoTemCarro',{site:SITE,origem:origem});$('#perg').style.display='none';$('#msub').style.display='none';$('#alt').classList.add('on')});
- $('#mesmo').addEventListener('click',function(e){if(!LINK){e.preventDefault();return}custom('EntrouSemCarro',{site:SITE});setTimeout(fecha,300)});
+ $('#mesmo').addEventListener('click',function(e){if(!LINK){e.preventDefault();return}track('Lead',{content_name:SITE,content_category:origem+' (outro carro)'});custom('EntrouSemCarro',{site:SITE,origem:origem});setTimeout(fecha,300)});
  modal.addEventListener('click',function(e){if(e.target===modal||e.target.hasAttribute('data-close'))fecha()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
  $$('.ph img').forEach(function(i){function off(){i.parentNode.classList.add('off')}i.addEventListener('error',off);if(i.complete&&!i.naturalWidth)off()});
@@ -425,7 +425,7 @@ var DADOS={"modelos": {"Strada": [["1ª geração", "1998 a 2020", "Strada até 
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
   $$('.reveal').forEach(function(el){io.observe(el)});
  }else{$$('.reveal').forEach(function(el){el.classList.add('in')})}
- // pergunta automática 1x por sessão (aos 60% da rolagem); o Lead continua só no "Sim"
+ // pergunta automática 1x por sessão (aos 60% da rolagem); o Lead só dispara na confirmação
  var auto=false;window.addEventListener('scroll',function(){if(auto)return;if(scrollY/(document.body.scrollHeight-innerHeight)>.6){auto=true;try{if(sessionStorage.getItem('pop_'+SITE))return;sessionStorage.setItem('pop_'+SITE,1)}catch(e){}if(!modal.classList.contains('on'))abre('auto')}},{passive:true});
 })();
 </script>
