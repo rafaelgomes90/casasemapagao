@@ -11,7 +11,7 @@ FOTOS = {
     "civic": [("2016 Honda Civic VTi sedan (2017-11-18) 01.jpg", "EurovisionNim", "CC BY-SA 4.0", "Civic G10")],
     "strada": [("Fiat Strada 2020 Volcano in Montevideo (front).jpg", "NaBUru38", "CC BY-SA 4.0", "Nova Strada"),
                ("Fiat Toro 2018 in Punta del Este (front) 01.jpg", "NaBUru38", "CC BY-SA 4.0", "Toro")],
-    "onix": [("2021 Chevrolet Onix Sedan 1.0 Premier Turbo (Colombia) front view.png", "Autosdeprimera", "CC BY 3.0", "Onix Plus"),
+    "onix": [("Chevrolet Onix Turbo RS 2024.jpg", "RL GNZLZ", "CC BY-SA 4.0", "Onix"),
              ("Chevrolet Prisma in Santiago, Chile.JPG", "Viva Chile!", "CC BY-SA 3.0", "Prisma")],
 }
 PIXEL = {"gol": "2098517334131611", "civic": "4613390775541484", "strada": "1828582715034769", "onix": "1828069815090090"}  # id do pixel Meta por site (sem id = sem pixel)
