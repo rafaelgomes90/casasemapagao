@@ -1,6 +1,6 @@
 import json, os, html
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-from sites import SITES, LINKS, PIXEL, FOTOS
+from sites import SITES, LINKS, PIXEL
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -43,8 +43,13 @@ def og_image(key, s, logo, dst):
     d = ImageDraw.Draw(bg)
     for i in range(-200, W, 48):
         d.line([(i, H), (i + 120, int(H * .62))], fill=(255, 255, 255, 10) and tuple(min(255, c + 8) for c in hexrgb(s["bg"])), width=2)
-    lg = logo.resize((520, 520), Image.LANCZOS)
-    bg.paste(lg, (650, 55), lg)
+    ft = Image.open(os.path.join(ROOT, "src", "fotos", key + ".webp")).convert("RGB")
+    fh = 630; fw2 = round(ft.width * fh / ft.height); ft = ft.resize((fw2, fh), Image.LANCZOS)
+    x0 = max(0, (fw2 - 640) // 2); ft = ft.crop((x0, 0, x0 + 640, fh))
+    mask = Image.linear_gradient("L").rotate(90).resize((640, fh)); mask = mask.point(lambda v: min(255, v * 3))
+    bg.paste(ft, (560, 0), mask)
+    lg = logo.resize((210, 210), Image.LANCZOS)
+    bg.paste(lg, (965, 405), lg)
     acc = hexrgb(s["accent"])
     bf = font(F_INTER, 21); bw = int(bf.getlength("GRUPO GRÁTIS NO WHATSAPP"))
     d.rounded_rectangle((60, 70, 60 + bw + 36, 70 + 46), 10, fill=acc)
@@ -83,14 +88,12 @@ def main():
         pil = "".join(f'<div class="pilar reveal"><div class="ic">{i}</div><div><h3>{t}</h3><p>{p}</p></div></div>' for i, t, p in s["pilares"])
         cats = "".join(f'<div class="cat reveal"><div class="ic">{i}</div><h3>{t}</h3><ul>' + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>" for i, t, items in s["cats"])
         link = LINKS.get(key, "")
-        fotos = FOTOS[key]; figs = []; creds = []; manifest = []
-        for n, (arq, autor, lic, leg) in enumerate(fotos, 1):
-            ext = ".png" if arq.lower().endswith(".png") else ".jpg"
-            dest = f"carro-{n}{ext}"
-            manifest.append(f"{dest}|{arq}")
-            figs.append(f'<figure class="ph ph{n}"><img src="assets/{dest}" alt="{html.escape(leg)}" {"fetchpriority=\"high\"" if n == 1 else "loading=\"lazy\""}><figcaption>{html.escape(leg)}</figcaption></figure>')
-            creds.append(f'<a href="https://commons.wikimedia.org/wiki/File:{quote(arq.replace(" ", "_"))}" rel="noopener" target="_blank">{html.escape(leg)}: {html.escape(autor)}</a> ({lic})')
-        open(os.path.join(d, "fotos.txt"), "w").write("\n".join(manifest) + "\n")
+        foto = Image.open(os.path.join(ROOT, "src", "fotos", key + ".webp")).convert("RGB")
+        fw, fh = foto.size
+        foto.save(os.path.join(a, "carro.webp"), "WEBP", quality=80, method=6)
+        foto.resize((720, round(fh * 720 / fw)), Image.LANCZOS).save(os.path.join(a, "carro-720.webp"), "WEBP", quality=78, method=6)
+        alt = {"gol": "Gol, Saveiro e Voyage", "civic": "Honda Civic", "strada": "Fiat Strada e Toro", "onix": "Chevrolet Onix e Prisma"}[key]
+        figs = [f'<figure class="ph"><img src="assets/carro.webp" srcset="assets/carro-720.webp 720w, assets/carro.webp {fw}w" sizes="(max-width: 899px) 100vw, 1120px" width="{fw}" height="{fh}" alt="{alt}" fetchpriority="high"></figure>']
         pixel = ""
         px = PIXEL.get(key, "")
         if px:
@@ -109,8 +112,7 @@ def main():
             "FAQ_Q": s["faq_extra"][0], "FAQ_A": s["faq_extra"][1], "OFICIAL": s["oficial"],
             "LINK": html.escape(link or "#"), "LINK_JSON": json.dumps(link), "SUB_JSON": json.dumps(key),
             "DADOS_JSON": json.dumps(dados, ensure_ascii=False), "WA_SVG_JSON": json.dumps(WA), "WA_SVG": WA,
-            "PIXEL_HEAD": pixel, "FOTOS_HTML": "".join(figs), "DUO_CLASS": " duo" if len(fotos) > 1 else "",
-            "FOTO1": manifest[0].split("|")[0], "CREDITOS": "Fotos: " + "; ".join(creds) + ", via Wikimedia Commons.",
+            "PIXEL_HEAD": pixel, "FOTOS_HTML": "".join(figs), "DUO_CLASS": "", "FOTO1": "carro-720.webp",
         }
         out = T
         for k, v in rep.items():

@@ -11,16 +11,7 @@ cp Caddyfile "Caddyfile.bak-carros-$TS"; cp docker-compose.override.yml "docker-
 mudou=0
 for s in $SITES; do
   dom="$s.ofertadorafa.com.br"
-  # fotos reais do carro (Wikimedia Commons) baixadas aqui na VPS
-  while IFS='|' read -r dest arq; do
-    [ -n "$dest" ] || continue
-    url="https://commons.wikimedia.org/wiki/Special:FilePath/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$arq")?width=1280"
-    if curl -fsSL -A "OfertaDoRafaSites/1.0 (+https://ofertadorafa.com.br)" -o "$SRC/$s/assets/$dest" "$url"; then
-      if command -v convert >/dev/null; then convert "$SRC/$s/assets/$dest" -resize '1280x1280>' -strip -quality 80 "jpg:$SRC/$s/assets/$dest" 2>/dev/null || true
-      elif python3 -c 'import PIL' 2>/dev/null; then python3 -c 'import sys;from PIL import Image;f=sys.argv[1];im=Image.open(f).convert("RGB");im.thumbnail((1280,1280));im.save(f,"JPEG",quality=80,optimize=True)' "$SRC/$s/assets/$dest" || true; fi
-      echo "  foto ok: $s/$dest ($(du -k "$SRC/$s/assets/$dest" | cut -f1) KB)"
-    else echo "  !! falhou foto $s/$dest (site usa fundo no lugar)"; fi
-  done < "$SRC/$s/fotos.txt"
+  sudo rm -f /var/www/$s/assets/carro-1.* /var/www/$s/assets/carro-2.* /var/www/$s/fotos.txt
   sudo mkdir -p "/var/www/$s" && sudo cp -r "$SRC/$s"/. "/var/www/$s/"
   if ! grep -q "^$dom" Caddyfile; then
     mudou=1
