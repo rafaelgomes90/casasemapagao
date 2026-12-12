@@ -6,8 +6,9 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 T = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
+TPL = {"template.html": T}
 WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg>'
-ART = {"gol": "um Gol, Saveiro ou Voyage", "civic": "um Civic", "strada": "uma Strada ou Toro", "onix": "um Onix ou Prisma", "hb20": "um HB20", "hilux": "uma Hilux ou SW4", "corolla": "um Corolla", "renegade": "um Renegade ou Compass"}
+ART = {"gol": "um Gol, Saveiro ou Voyage", "civic": "um Civic", "strada": "uma Strada ou Toro", "onix": "um Onix ou Prisma", "hb20": "um HB20", "hilux": "uma Hilux ou SW4", "corolla": "um Corolla", "renegade": "um Renegade ou Compass", "som": "som automotivo"}
 SHARE = {
  "gol": "Achei um grupo grátis de ofertas de peças e acessórios pra Gol, Saveiro e Voyage 👇",
  "civic": "Achei um grupo grátis de ofertas de peças e acessórios pra Civic 👇",
@@ -17,6 +18,7 @@ SHARE = {
  "hilux": "Achei um grupo grátis de ofertas de peças e acessórios pra Hilux e SW4 👇",
  "corolla": "Achei um grupo grátis de ofertas de peças e acessórios pra Corolla 👇",
  "renegade": "Achei um grupo grátis de ofertas de peças e acessórios pra Renegade e Compass 👇",
+ "som": "Achei um grupo grátis de ofertas de som automotivo (Taramps, Stetsom, JBL, Pioneer) 👇",
 }
 F_BLACK = "/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat-Italic[wght].ttf"
 F_INTER = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
@@ -70,7 +72,7 @@ def og_image(key, s, logo, dst):
             big = font(F_BLACK, 66, 900)
     sm = font(F_INTER, 27)
     y += 18
-    for l in ["Peças, acessórios e cupons", "do Mercado Livre todo dia"]:
+    for l in s.get("og_linhas", ["Peças, acessórios e cupons", "do Mercado Livre todo dia"]):
         d.text((60, y), l, font=sm, fill=(205, 210, 218)); y += 38
     d.text((60, 560), "Oferta do Rafa · " + s["sub"] + ".ofertadorafa.com.br", font=font(F_INTER, 22), fill=(150, 156, 166))
     bg.save(dst, "JPEG", quality=86, progressive=True)
@@ -86,7 +88,7 @@ def main():
         og_image(key, s, logo, os.path.join(a, "og.jpg"))
         outros = []
         for k2, s2 in SITES.items():
-            if k2 == key: continue
+            if k2 == key or s2.get("rede") is False: continue
             logos[k2].resize((104, 104), Image.LANCZOS).save(os.path.join(a, f"outro-{k2}.webp"), "WEBP", quality=85)
             outros.append(f'<a class="outro" href="https://{s2["sub"]}.ofertadorafa.com.br/"><img src="assets/outro-{k2}.webp" width="52" height="52" alt="" loading="lazy"><b>{html.escape(s2["curto"])}<small>Grupo de ofertas {html.escape(s2["marca"])}</small></b></a>')
         pil = "".join(f'<div class="pilar reveal"><div class="ic">{i}</div><div><h3>{t}</h3><p>{p}</p></div></div>' for i, t, p in s["pilares"])
@@ -98,7 +100,7 @@ def main():
         nf = "cena" if cena else "carro"  # nome novo quando muda a foto (cache de 7 dias no Caddy)
         foto.save(os.path.join(a, nf + ".webp"), "WEBP", quality=80, method=6)
         foto.resize((720, round(fh * 720 / fw)), Image.LANCZOS).save(os.path.join(a, nf + "-720.webp"), "WEBP", quality=78, method=6)
-        alt = {"gol": "Gol, Saveiro e Voyage", "civic": "Honda Civic", "strada": "Fiat Strada e Toro", "onix": "Chevrolet Onix e Prisma", "hb20": "Hyundai HB20 e HB20S", "hilux": "Toyota Hilux e SW4", "corolla": "Toyota Corolla", "renegade": "Jeep Renegade e Compass"}[key]
+        alt = {"gol": "Gol, Saveiro e Voyage", "civic": "Honda Civic", "strada": "Fiat Strada e Toro", "onix": "Chevrolet Onix e Prisma", "hb20": "Hyundai HB20 e HB20S", "hilux": "Toyota Hilux e SW4", "corolla": "Toyota Corolla", "renegade": "Jeep Renegade e Compass", "som": "Módulo Taramps TS 400x4, módulo Stetsom IR 400.4, rádio Pioneer MVH-145BR e alto-falantes JBL"}[key]
         figs = [f'<figure class="ph"><img src="assets/{nf}.webp" srcset="assets/{nf}-720.webp 720w, assets/{nf}.webp {fw}w" sizes="(max-width: 899px) 100vw, 1120px" width="{fw}" height="{fh}" alt="{alt}" fetchpriority="high"></figure>']
         pixel = ""
         px = PIXEL.get(key, "")
@@ -120,7 +122,12 @@ def main():
             "DADOS_JSON": json.dumps(dados, ensure_ascii=False), "WA_SVG_JSON": json.dumps(WA), "WA_SVG": WA,
             "PIXEL_HEAD": pixel, "FOTOS_HTML": "".join(figs), "DUO_CLASS": "", "HERO_CLASS": " hero-cena" if cena else "", "HERO_STYLE": f' style="--cena:{fh/fw:.4f}"' if cena else "", "FOTO1": nf + "-720.webp",
         }
-        out = T
+        ofertas = ""
+        for img, tp, nome, preco in s.get("ofertas", []):
+            Image.open(os.path.join(ROOT, "src", key, img)).save(os.path.join(a, img), "WEBP", quality=82, method=6)
+            ofertas += f'<article class="of reveal"><img src="assets/{img}" width="400" height="400" alt="{html.escape(nome)}" loading="lazy" decoding="async"><div><span class="tp">{html.escape(tp)}</span><h3>{html.escape(nome)}</h3><span class="pr">{preco}</span><small>visto em {s.get("ofertas_data", "")}</small></div></article>'
+        rep.update({"OFERTAS": ofertas, "OFERTAS_DATA": s.get("ofertas_data", ""), "EX_IMG": s["ofertas"][0][0] if s.get("ofertas") else ""})
+        out = TPL.get(s.get("template", "template.html")) or open(os.path.join(ROOT, s["template"]), encoding="utf-8").read()
         for k, v in rep.items():
             out = out.replace("%%" + k + "%%", v)
         assert "%%" not in out, [l for l in out.split("\n") if "%%" in l][:3]

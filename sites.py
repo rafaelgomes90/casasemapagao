@@ -8,6 +8,7 @@ LINKS = {
     "hilux": "https://chat.whatsapp.com/G3QOQLThGE1393qm3sQdxM",
     "corolla": "https://chat.whatsapp.com/IhFjJGZkthq4FJhJIBNpS7",
     "renegade": "https://chat.whatsapp.com/D9Oab2Drz7rIHys8iMcjqQ",
+    "som": "https://chat.whatsapp.com/EUp0uZXeLlQ4i7PG9TdxcK",  # mesmo convite da LP antiga (Lovable)
 }
 # Fotos reais (Wikimedia Commons, licenças livres com crédito). (arquivo no Commons, autor, licença, legenda)
 FOTOS = {
@@ -18,7 +19,7 @@ FOTOS = {
     "onix": [("Chevrolet Onix Turbo RS 2024.jpg", "RL GNZLZ", "CC BY-SA 4.0", "Onix"),
              ("Chevrolet Prisma in Santiago, Chile.JPG", "Viva Chile!", "CC BY-SA 3.0", "Prisma")],
 }
-PIXEL = {"gol": "2098517334131611", "civic": "4613390775541484", "strada": "1828582715034769", "onix": "1828069815090090", "hb20": "2250716315513147", "hilux": "3119203698427087", "corolla": "2324456061668716", "renegade": "1200627159167785"}  # id do pixel Meta por site (sem id = sem pixel)
+PIXEL = {"gol": "2098517334131611", "civic": "4613390775541484", "strada": "1828582715034769", "onix": "1828069815090090", "hb20": "2250716315513147", "hilux": "3119203698427087", "corolla": "2324456061668716", "renegade": "1200627159167785", "som": "1169331832341322"}  # id do pixel Meta por site (sem id = sem pixel)
 
 SITES = {
  "gol": dict(
@@ -178,5 +179,30 @@ SITES = {
   faq_extra=("Serve pro Commander também?","O foco é Renegade e Compass, mas várias peças servem no Commander e na Toro, que usam a mesma base. Quando servir, a oferta avisa."),
   oficial="Jeep",
   cena="renegade-cena",
+ ),
+ "som": dict(
+  # Rafa Som Automotivo (#011). Não é carro: usa template_som.html e não aparece nos "outros grupos" das LPs de carro.
+  template="template_som.html", rede=False,
+  sub="som", nome="Rafa Som Automotivo", curto="Som Automotivo",
+  marca="som automotivo", emoji="🔊", carro="som do carro",
+  bg="#14191d", bg2="#1c2329", accent="#ff8a26", accent2="#c8d0d4", onaccent="#1a0e02",
+  titulo="Ofertas de <em>Taramps, Stetsom, JBL e Pioneer</em>",
+  sub_txt="Receba ofertas e cupons do Mercado Livre para montar ou melhorar o som do seu carro.",
+  pilares=[("🔊","Marcas conhecidas","Taramps, Stetsom, JBL, Pioneer e outras que você já confia."),("🏷️","Cupom e desconto","Oferta com preço conferido e cupom quando tiver."),("🎛️","Do básico ao projeto","Som de porta, grave no porta-malas, rádio e processador.")],
+  modelos={},
+  cats=[("🎛️","Módulos e processadores",["Módulos 4 canais","Módulos mono pra grave","Processadores e crossovers","Fontes e capacitores"]),
+        ("🔊","Alto-falantes e graves",["Alto-falantes de porta 6\"","Kits 2 vias e tweeters","Subwoofers e caixas","Drivers e cornetas"]),
+        ("📻","Rádio e multimídia",["Rádios Bluetooth 1DIN","Centrais multimídia","Molduras e chicotes","Câmeras de ré"]),
+        ("🤑","Promoções e cupons",["Cupons do Mercado Livre","Ofertas relâmpago","Frete grátis e Full","Quedas de preço"])],
+  exemplo=("Módulo Taramps TS 400x4","400 W RMS · 4 canais · 2 ohms","R$ 199","R$ 163"),
+  ofertas_data="12/12/2026",
+  ofertas=[("oferta-taramps.webp","Módulo amplificador","Módulo Taramps TS 400x4","R$ 163"),
+           ("oferta-stetsom.webp","Módulo amplificador","Módulo Stetsom IR 400.4","R$ 202"),
+           ("oferta-jbl.webp","Alto-falante 6\"","Par de alto-falantes JBL 6TRMS80","R$ 287"),
+           ("oferta-pioneer.webp","Rádio Bluetooth","Rádio Pioneer MVH-145BR","R$ 336")],
+  og_linhas=["Módulos, alto-falantes e rádios", "com cupom no Mercado Livre"],
+  faq_extra=("Serve pra quem está começando?","Sim. Tem oferta de troca simples de alto-falante e rádio até módulo, sub e processador pra quem já tem projeto. Cada oferta traz as especificações do anúncio."),
+  oficial="marcas citadas",
+  cena="som-cena",
  ),
 }
