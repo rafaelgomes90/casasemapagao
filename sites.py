@@ -96,6 +96,7 @@ SITES = {
   exemplo=("Kit revisão: filtros + óleo","Onix 1.0 2020+","R$ 239,90","R$ 169,90"),
   faq_extra=("Serve pro Onix Plus e pro Joy?","O grupo cobre Onix, Onix Plus, Prisma e as versões Joy. Cada oferta traz modelo, motor e ano, e você confere no anúncio."),
   oficial="Chevrolet",
+  cena="onix-cena",  # foto inteira no cabeçalho, igual ao Corolla
  ),
  "hb20": dict(
   sub="hb20", nome="Achadinhos HB20 & HB20S", curto="HB20 & HB20S",
