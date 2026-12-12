@@ -7,12 +7,16 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 T = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
 WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg>'
-ART = {"gol": "um Gol, Saveiro ou Voyage", "civic": "um Civic", "strada": "uma Strada ou Toro", "onix": "um Onix ou Prisma"}
+ART = {"gol": "um Gol, Saveiro ou Voyage", "civic": "um Civic", "strada": "uma Strada ou Toro", "onix": "um Onix ou Prisma", "hb20": "um HB20", "hilux": "uma Hilux ou SW4", "corolla": "um Corolla", "renegade": "um Renegade ou Compass"}
 SHARE = {
  "gol": "Achei um grupo grátis de ofertas de peças e acessórios pra Gol, Saveiro e Voyage 👇",
  "civic": "Achei um grupo grátis de ofertas de peças e acessórios pra Civic 👇",
  "strada": "Achei um grupo grátis de ofertas de peças e acessórios pra Strada e Toro 👇",
  "onix": "Achei um grupo grátis de ofertas de peças e acessórios pra Onix e Prisma 👇",
+ "hb20": "Achei um grupo grátis de ofertas de peças e acessórios pra HB20 e HB20S 👇",
+ "hilux": "Achei um grupo grátis de ofertas de peças e acessórios pra Hilux e SW4 👇",
+ "corolla": "Achei um grupo grátis de ofertas de peças e acessórios pra Corolla 👇",
+ "renegade": "Achei um grupo grátis de ofertas de peças e acessórios pra Renegade e Compass 👇",
 }
 F_BLACK = "/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat-Italic[wght].ttf"
 F_INTER = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
@@ -92,7 +96,7 @@ def main():
         fw, fh = foto.size
         foto.save(os.path.join(a, "carro.webp"), "WEBP", quality=80, method=6)
         foto.resize((720, round(fh * 720 / fw)), Image.LANCZOS).save(os.path.join(a, "carro-720.webp"), "WEBP", quality=78, method=6)
-        alt = {"gol": "Gol, Saveiro e Voyage", "civic": "Honda Civic", "strada": "Fiat Strada e Toro", "onix": "Chevrolet Onix e Prisma"}[key]
+        alt = {"gol": "Gol, Saveiro e Voyage", "civic": "Honda Civic", "strada": "Fiat Strada e Toro", "onix": "Chevrolet Onix e Prisma", "hb20": "Hyundai HB20 e HB20S", "hilux": "Toyota Hilux e SW4", "corolla": "Toyota Corolla", "renegade": "Jeep Renegade e Compass"}[key]
         figs = [f'<figure class="ph"><img src="assets/carro.webp" srcset="assets/carro-720.webp 720w, assets/carro.webp {fw}w" sizes="(max-width: 899px) 100vw, 1120px" width="{fw}" height="{fh}" alt="{alt}" fetchpriority="high"></figure>']
         pixel = ""
         px = PIXEL.get(key, "")

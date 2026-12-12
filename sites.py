@@ -4,6 +4,10 @@ LINKS = {
     "civic": "https://chat.whatsapp.com/H3apXvNx7eYEbVts2ca18v",
     "strada": "https://chat.whatsapp.com/DXHCbeUQ4rk6M2qPjgAp8v",
     "onix": "https://chat.whatsapp.com/BUqjoQ1OQ0hDGVHprLnYpl",
+    "hb20": "https://chat.whatsapp.com/IodOxz3JkY56NquFSOHyoB",
+    "hilux": "https://chat.whatsapp.com/G3QOQLThGE1393qm3sQdxM",
+    "corolla": "https://chat.whatsapp.com/IhFjJGZkthq4FJhJIBNpS7",
+    "renegade": "https://chat.whatsapp.com/D9Oab2Drz7rIHys8iMcjqQ",
 }
 # Fotos reais (Wikimedia Commons, licenças livres com crédito). (arquivo no Commons, autor, licença, legenda)
 FOTOS = {
@@ -14,7 +18,7 @@ FOTOS = {
     "onix": [("Chevrolet Onix Turbo RS 2024.jpg", "RL GNZLZ", "CC BY-SA 4.0", "Onix"),
              ("Chevrolet Prisma in Santiago, Chile.JPG", "Viva Chile!", "CC BY-SA 3.0", "Prisma")],
 }
-PIXEL = {"gol": "2098517334131611", "civic": "4613390775541484", "strada": "1828582715034769", "onix": "1828069815090090"}  # id do pixel Meta por site (sem id = sem pixel)
+PIXEL = {"gol": "2098517334131611", "civic": "4613390775541484", "strada": "1828582715034769", "onix": "1828069815090090", "hb20": "2250716315513147", "hilux": "3119203698427087", "corolla": "2324456061668716", "renegade": "1200627159167785"}  # id do pixel Meta por site (sem id = sem pixel)
 
 SITES = {
  "gol": dict(
@@ -92,5 +96,82 @@ SITES = {
   exemplo=("Kit revisão: filtros + óleo","Onix 1.0 2020+","R$ 239,90","R$ 169,90"),
   faq_extra=("Serve pro Onix Plus e pro Joy?","O grupo cobre Onix, Onix Plus, Prisma e as versões Joy. Cada oferta traz modelo, motor e ano, e você confere no anúncio."),
   oficial="Chevrolet",
+ ),
+ "hb20": dict(
+  sub="hb20", nome="Achadinhos HB20 & HB20S", curto="HB20 & HB20S",
+  marca="Hyundai", emoji="🚘", carro="seu HB20",
+  bg="#0b1620", bg2="#12202b", accent="#18c9d6", accent2="#ffd21f", onaccent="#06161a",
+  titulo="Tudo pro seu <em>HB20 ou HB20S</em> com preço de quem pesquisa",
+  sub_txt="Peças de manutenção, multimídia, LED e acessórios com desconto no Mercado Livre, separados todo dia pra quem anda de Hyundai.",
+  pilares=[("💸","Economia","Revisão em dia sem preço de concessionária."),("💡","Visual","LED, grade colmeia e acabamento com a sua cara."),("📱","Tecnologia","Multimídia com CarPlay, câmera e sensores.")],
+  modelos={
+   "HB20": [("1ª geração","2012 a 2019","HB20 até 2019"),("2ª geração","2020 em diante","HB20 2020+")],
+   "HB20S": [("1ª geração","2013 a 2019","HB20S até 2019"),("2ª geração","2020 em diante","HB20S 2020+")],
+   "HB20X": [("Aventureiro","2013 a 2022","HB20X")],
+  },
+  cats=[("🔧","Peças e manutenção",["Kits de embreagem LuK","Pastilhas Bosch","Velas e filtros","Amortecedores Cofap e Nakata"]),
+        ("💡","Iluminação e visual",["Lâmpadas LED e ultra LED","Grades colmeia","Faróis de milha","Emblemas e capas de chave"]),
+        ("📱","Multimídia e som",["Centrais com CarPlay","Câmeras de ré","Alto-falantes JBL","Carregadores turbo"]),
+        ("🤑","Promoções e cupons",["Cupons do Mercado Livre","Ofertas relâmpago","Frete grátis e Full","Quedas de preço"])],
+  exemplo=("Multimídia 9\" + câmera de ré","HB20 2012 a 2019","R$ 999,90","R$ 839,90"),
+  faq_extra=("Serve pro HB20S e pro HB20X?","Sim. O grupo é da linha toda: hatch, sedã HB20S e o aventureiro HB20X. Cada oferta diz o modelo e os anos, e você confere no anúncio antes de comprar."),
+  oficial="Hyundai",
+ ),
+ "hilux": dict(
+  sub="hilux", nome="Achadinhos Hilux & SW4", curto="Hilux & SW4",
+  marca="Toyota", emoji="🛻", carro="seu Toyota",
+  bg="#120e0a", bg2="#1c1611", accent="#e3a23a", accent2="#3fa65a", onaccent="#140d03",
+  titulo="Equipe sua <em>Hilux ou SW4</em> pro trabalho, pra roça e pra estrada",
+  sub_txt="Capota, estribo, engate, multimídia e peças com desconto no Mercado Livre. Ofertas separadas todo dia pra quem roda de Toyota.",
+  pilares=[("🪨","Robustez","Acessório que aguenta estrada de chão."),("🧰","Caçamba","Capota, protetor e santo antônio."),("🛣️","Estrada","Engate, compressor, iluminação e conforto.")],
+  modelos={
+   "Hilux": [("Até 2004","1992 a 2004","Hilux até 2004"),("2005 a 2015","SR, SRV e STD","Hilux 2005 a 2015"),("2016 em diante","nova geração","Hilux 2016+")],
+   "SW4": [("2005 a 2015","5 e 7 lugares","SW4 2005 a 2015"),("2016 em diante","nova geração","SW4 2016+")],
+  },
+  cats=[("🛠️","Caçamba e capotas",["Capotas marítimas","Protetores de caçamba","Santo antônio","Racks e travessas"]),
+        ("🔥","Estribos e visual",["Estribos laterais","Faróis e lanternas","Faróis de milha LED","Tapetes bandeja 3D"]),
+        ("🔧","Peças e manutenção",["Pastilhas Bosch","Amortecedores Cofap e KYB","Filtros","Kits de lift"]),
+        ("📱","Tecnologia",["Multimídias Tesla","Câmeras e sensores","Compressores de ar","Carregadores e suportes"])],
+  exemplo=("Capota marítima Flash Cover","Hilux cabine dupla 2016+","R$ 899,90","R$ 601,30"),
+  faq_extra=("Tem coisa pra Hilux antiga também?","Tem. A maior parte é de 2005 em diante, mas quando aparece oferta boa pra Hilux mais antiga ela entra. O ano e a cabine vêm escritos em cada oferta."),
+  oficial="Toyota",
+ ),
+ "corolla": dict(
+  sub="corolla", nome="Achadinhos Toyota Corolla", curto="Corolla",
+  marca="Toyota", emoji="🚗", carro="seu Corolla",
+  bg="#121214", bg2="#1b1b1f", accent="#f2c24e", accent2="#c0c4cc", onaccent="#151006",
+  titulo="Mantenha seu <em>Corolla</em> impecável gastando menos",
+  sub_txt="Peças, multimídia, tapetes e estética com desconto no Mercado Livre, do Corolla antigo ao Corolla Cross.",
+  pilares=[("🛡️","Durabilidade","Revisão em dia pro Corolla rodar muito."),("✨","Conforto","Tapetes, multimídia e acabamento de sedã premium."),("💰","Economia","Peça boa sem pagar preço de concessionária.")],
+  modelos={
+   "Corolla": [("Até 2008","2002 a 2008","Corolla até 2008"),("2009 a 2014","XEi, GLi e Altis","Corolla 2009 a 2014"),("2015 a 2019","nova fase","Corolla 2015 a 2019"),("2020 em diante","flex e híbrido","Corolla 2020+")],
+   "Corolla Cross": [("2021 em diante","flex e híbrido","Corolla Cross")],
+  },
+  cats=[("🔧","Peças e manutenção",["Pastilhas Bosch","Velas NGK","Amortecedores","Filtros de cabine"]),
+        ("📱","Multimídia e tecnologia",["Centrais de 9\" e 10\"","CarPlay sem fio","Câmeras de ré","Carregadores turbo"]),
+        ("🧼","Tapetes e acabamento",["Tapetes bandeja","Soleiras","Grades e frisos","Capas de chave"]),
+        ("✨","Estética automotiva",["Ceras e vitrificadores","Kits de lavagem","Aspiradores portáteis","Aromatizantes"])],
+  exemplo=("Multimídia 9\" QLED com CarPlay","Corolla 2009 a 2014","R$ 976,88","R$ 858,88"),
+  faq_extra=("Serve pro Corolla Cross?","Sim. O grupo é do Corolla sedã e do Corolla Cross. Cada oferta diz o modelo e os anos, e você confere no anúncio antes de comprar."),
+  oficial="Toyota",
+ ),
+ "renegade": dict(
+  sub="renegade", nome="Achadinhos Renegade & Compass", curto="Renegade & Compass",
+  marca="Jeep", emoji="🏔️", carro="seu Jeep",
+  bg="#0e1a12", bg2="#16241a", accent="#8bc34a", accent2="#d8c99a", onaccent="#0c1608",
+  titulo="Acessórios pro seu <em>Renegade ou Compass</em>, do asfalto à trilha",
+  sub_txt="Rack, engate, protetor de cárter, multimídia e manutenção com desconto no Mercado Livre, separados todo dia pra quem tem Jeep.",
+  pilares=[("🏔️","Aventura","Rack, engate e farol de milha pra pegar estrada."),("🛡️","Proteção","Cárter, assoalho e porta-malas protegidos."),("📱","Tecnologia","Multimídia, câmera e iluminação LED.")],
+  modelos={
+   "Renegade": [("1ª fase","2015 a 2021","Renegade até 2021"),("Reestilizado","2022 em diante","Renegade 2022+")],
+   "Compass": [("2ª geração","2017 a 2021","Compass até 2021"),("Reestilizado","2022 em diante","Compass 2022+")],
+  },
+  cats=[("🏔️","Aventura e bagagem",["Racks e travessas","Engates de reboque","Protetores de cárter","Faróis de milha LED"]),
+        ("📱","Multimídia e tecnologia",["Centrais Tesla de 10\"","CarPlay sem fio","Câmeras de ré","Carregadores turbo"]),
+        ("🔧","Peças e manutenção",["Pastilhas de freio","Filtros","Amortecedores","Velas"]),
+        ("🧼","Tapetes e acabamento",["Tapetes bandeja","Capas de chave","DRL olho de anjo","Soleiras"])],
+  exemplo=("Kit farol de milha LED","Renegade 2022 a 2026","R$ 699,26","R$ 517,26"),
+  faq_extra=("Serve pro Commander também?","O foco é Renegade e Compass, mas várias peças servem no Commander e na Toro, que usam a mesma base. Quando servir, a oferta avisa."),
+  oficial="Jeep",
  ),
 }

@@ -2,7 +2,7 @@
 # Publica/atualiza as 4 landings de carros na VPS (Caddy em Docker, ~/achadinhos).
 # Uso: curl -fsSL https://raw.githubusercontent.com/rafaelgomes90/casasemapagao/landings-carros/publicar.sh | bash
 set -euo pipefail
-SITES="gol civic strada onix"
+SITES="gol civic strada onix hb20 hilux corolla renegade"
 TMP=$(mktemp -d); TS=$(date +%Y%m%d%H%M%S)
 curl -fsSL https://codeload.github.com/rafaelgomes90/casasemapagao/tar.gz/refs/heads/landings-carros | tar xz -C "$TMP"
 SRC=$(echo "$TMP"/*/dist)
