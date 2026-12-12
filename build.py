@@ -92,12 +92,14 @@ def main():
         pil = "".join(f'<div class="pilar reveal"><div class="ic">{i}</div><div><h3>{t}</h3><p>{p}</p></div></div>' for i, t, p in s["pilares"])
         cats = "".join(f'<div class="cat reveal"><div class="ic">{i}</div><h3>{t}</h3><ul>' + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>" for i, t, items in s["cats"])
         link = LINKS.get(key, "")
-        foto = Image.open(os.path.join(ROOT, "src", "fotos", key + ".webp")).convert("RGB")
+        cena = s.get("cena")
+        foto = Image.open(os.path.join(ROOT, "src", "fotos", (cena or key) + ".webp")).convert("RGB")
         fw, fh = foto.size
-        foto.save(os.path.join(a, "carro.webp"), "WEBP", quality=80, method=6)
-        foto.resize((720, round(fh * 720 / fw)), Image.LANCZOS).save(os.path.join(a, "carro-720.webp"), "WEBP", quality=78, method=6)
+        nf = "cena" if cena else "carro"  # nome novo quando muda a foto (cache de 7 dias no Caddy)
+        foto.save(os.path.join(a, nf + ".webp"), "WEBP", quality=80, method=6)
+        foto.resize((720, round(fh * 720 / fw)), Image.LANCZOS).save(os.path.join(a, nf + "-720.webp"), "WEBP", quality=78, method=6)
         alt = {"gol": "Gol, Saveiro e Voyage", "civic": "Honda Civic", "strada": "Fiat Strada e Toro", "onix": "Chevrolet Onix e Prisma", "hb20": "Hyundai HB20 e HB20S", "hilux": "Toyota Hilux e SW4", "corolla": "Toyota Corolla", "renegade": "Jeep Renegade e Compass"}[key]
-        figs = [f'<figure class="ph"><img src="assets/carro.webp" srcset="assets/carro-720.webp 720w, assets/carro.webp {fw}w" sizes="(max-width: 899px) 100vw, 1120px" width="{fw}" height="{fh}" alt="{alt}" fetchpriority="high"></figure>']
+        figs = [f'<figure class="ph"><img src="assets/{nf}.webp" srcset="assets/{nf}-720.webp 720w, assets/{nf}.webp {fw}w" sizes="(max-width: 899px) 100vw, 1120px" width="{fw}" height="{fh}" alt="{alt}" fetchpriority="high"></figure>']
         pixel = ""
         px = PIXEL.get(key, "")
         if px:
@@ -116,7 +118,7 @@ def main():
             "FAQ_Q": s["faq_extra"][0], "FAQ_A": s["faq_extra"][1], "OFICIAL": s["oficial"],
             "LINK": html.escape(link or "#"), "LINK_JSON": json.dumps(link), "SUB_JSON": json.dumps(key),
             "DADOS_JSON": json.dumps(dados, ensure_ascii=False), "WA_SVG_JSON": json.dumps(WA), "WA_SVG": WA,
-            "PIXEL_HEAD": pixel, "FOTOS_HTML": "".join(figs), "DUO_CLASS": "", "FOTO1": "carro-720.webp",
+            "PIXEL_HEAD": pixel, "FOTOS_HTML": "".join(figs), "DUO_CLASS": "", "HERO_CLASS": " hero-cena" if cena else "", "FOTO1": nf + "-720.webp",
         }
         out = T
         for k, v in rep.items():

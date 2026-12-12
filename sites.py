@@ -135,6 +135,7 @@ SITES = {
   exemplo=("Capota marítima Flash Cover","Hilux cabine dupla 2016+","R$ 899,90","R$ 601,30"),
   faq_extra=("Tem coisa pra Hilux antiga também?","Tem. A maior parte é de 2005 em diante, mas quando aparece oferta boa pra Hilux mais antiga ela entra. O ano e a cabine vêm escritos em cada oferta."),
   oficial="Toyota",
+  cena="hilux-cena",  # foto inteira (pôr do sol + Hilux + SW4) ocupa o cabeçalho
  ),
  "corolla": dict(
   sub="corolla", nome="Achadinhos Toyota Corolla", curto="Corolla",
