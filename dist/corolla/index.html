@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="preload" as="image" href="assets/carro-720.webp">
+<link rel="preload" as="image" href="assets/cena-720.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -65,19 +65,18 @@ section{padding:clamp(64px,9vw,112px) 0;position:relative}
 .ph img{width:100%;height:auto;max-height:470px;object-fit:cover;display:block}
 .photo-stage .badge{position:absolute;right:2%;bottom:-14%;width:clamp(96px,15%,170px);height:auto;aspect-ratio:1;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6));animation:float 6s ease-in-out infinite}
 /* hero com a cena da foto ocupando o cabeçalho (ex.: hilux) */
-.hero.hero-cena{padding-top:calc(100vw*655/941 - 60px);position:relative}
+.hero.hero-cena{padding-top:calc(100vw*var(--cena,.696) - 22px);position:relative}
 .hero-cena .photo-stage{position:absolute;inset:0 0 auto 0;width:100%;margin:0;z-index:-1;order:0}
-.hero-cena .ph{border-radius:0;outline:0;box-shadow:none;background:none;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
-.hero-cena .ph img{max-height:none;aspect-ratio:941/655;object-fit:cover}
+.hero-cena .ph{border-radius:0;outline:0;box-shadow:none;background:none;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.hero-cena .ph img{max-height:none;aspect-ratio:auto!important;height:auto}
 .hero-cena .photo-stage .badge{display:none}
 .hero-cena h1,.hero-cena .lead,.hero-cena .kicker{text-shadow:0 2px 18px rgba(0,0,0,.75)}
 @media (min-width:900px){
  .hero.hero-cena{padding:120px 0 130px}
  .hero-cena .wrap{grid-template-columns:minmax(0,520px)}
- .hero-cena h1{font-size:clamp(34px,3.3vw,48px)!important}.hero-cena .lead{max-width:470px}
+ .hero-cena h1{font-size:clamp(32px,3.1vw,46px)!important}.hero-cena .lead{max-width:470px}
  .hero-cena .photo-stage{inset:0 0 0 auto;width:min(58%,1100px);height:100%;display:flex;align-items:center}
- .hero-cena .ph{width:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 14%),linear-gradient(transparent,#000 14%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%) intersect,linear-gradient(transparent,#000 14%,#000 84%,transparent)}
- .hero-cena .ph img{aspect-ratio:941/655!important;height:auto}
+ .hero-cena .ph{width:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 14%),linear-gradient(transparent,#000 8%,#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%) intersect,linear-gradient(transparent,#000 8%,#000 86%,transparent)}
  .hero-cena .photo-stage .badge{display:block;left:auto;right:3%;bottom:6%;width:clamp(96px,9vw,140px)}
 }
 @media (min-width:900px) and (max-width:1279px){.hero-cena .wrap{grid-template-columns:minmax(0,440px)}.hero-cena .lead{max-width:420px}.hero-cena .photo-stage{width:53%}.hero-cena h1{font-size:clamp(30px,3.4vw,40px)!important}}
@@ -232,7 +231,7 @@ footer b{color:var(--tx)}
 </div></header>
 
 <main>
-<section class="hero">
+<section class="hero hero-cena" style="--cena:0.5685">
  <div class="wrap">
   <div>
    <span class="kicker">Grupo grátis no WhatsApp</span>
@@ -241,7 +240,7 @@ footer b{color:var(--tx)}
    <a class="btn js-join" href="https://chat.whatsapp.com/IhFjJGZkthq4FJhJIBNpS7" data-pos="hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg> Entrar no grupo grátis</a>
    <div class="trust"><span><b>✓</b> 100% gratuito</span><span><b>✓</b> Só admins postam</span><span><b>✓</b> Sai quando quiser</span></div>
   </div>
-  <div class="photo-stage"><figure class="ph"><img src="assets/carro.webp" srcset="assets/carro-720.webp 720w, assets/carro.webp 941w" sizes="(max-width: 899px) 100vw, 1120px" width="941" height="455" alt="Toyota Corolla" fetchpriority="high"></figure><img class="badge" src="assets/logo.webp" width="560" height="560" alt="Logo Achadinhos Toyota Corolla"></div>
+  <div class="photo-stage"><figure class="ph"><img src="assets/cena.webp" srcset="assets/cena-720.webp 720w, assets/cena.webp 941w" sizes="(max-width: 899px) 100vw, 1120px" width="941" height="535" alt="Toyota Corolla" fetchpriority="high"></figure><img class="badge" src="assets/logo.webp" width="560" height="560" alt="Logo Achadinhos Toyota Corolla"></div>
  </div>
 </section>
 

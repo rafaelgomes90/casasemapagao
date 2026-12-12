@@ -116,6 +116,7 @@ SITES = {
   exemplo=("Multimídia 9\" + câmera de ré","HB20 2012 a 2019","R$ 999,90","R$ 839,90"),
   faq_extra=("Serve pro HB20S e pro HB20X?","Sim. O grupo é da linha toda: hatch, sedã HB20S e o aventureiro HB20X. Cada oferta diz o modelo e os anos, e você confere no anúncio antes de comprar."),
   oficial="Hyundai",
+  cena="hb20-cena",
  ),
  "hilux": dict(
   sub="hilux", nome="Achadinhos Hilux & SW4", curto="Hilux & SW4",
@@ -155,6 +156,7 @@ SITES = {
   exemplo=("Multimídia 9\" QLED com CarPlay","Corolla 2009 a 2014","R$ 976,88","R$ 858,88"),
   faq_extra=("Serve pro Corolla Cross?","Sim. O grupo é do Corolla sedã e do Corolla Cross. Cada oferta diz o modelo e os anos, e você confere no anúncio antes de comprar."),
   oficial="Toyota",
+  cena="corolla-cena",
  ),
  "renegade": dict(
   sub="renegade", nome="Achadinhos Renegade & Compass", curto="Renegade & Compass",
@@ -174,5 +176,6 @@ SITES = {
   exemplo=("Kit farol de milha LED","Renegade 2022 a 2026","R$ 699,26","R$ 517,26"),
   faq_extra=("Serve pro Commander também?","O foco é Renegade e Compass, mas várias peças servem no Commander e na Toro, que usam a mesma base. Quando servir, a oferta avisa."),
   oficial="Jeep",
+  cena="renegade-cena",
  ),
 }

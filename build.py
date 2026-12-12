@@ -118,7 +118,7 @@ def main():
             "FAQ_Q": s["faq_extra"][0], "FAQ_A": s["faq_extra"][1], "OFICIAL": s["oficial"],
             "LINK": html.escape(link or "#"), "LINK_JSON": json.dumps(link), "SUB_JSON": json.dumps(key),
             "DADOS_JSON": json.dumps(dados, ensure_ascii=False), "WA_SVG_JSON": json.dumps(WA), "WA_SVG": WA,
-            "PIXEL_HEAD": pixel, "FOTOS_HTML": "".join(figs), "DUO_CLASS": "", "HERO_CLASS": " hero-cena" if cena else "", "FOTO1": nf + "-720.webp",
+            "PIXEL_HEAD": pixel, "FOTOS_HTML": "".join(figs), "DUO_CLASS": "", "HERO_CLASS": " hero-cena" if cena else "", "HERO_STYLE": f' style="--cena:{fh/fw:.4f}"' if cena else "", "FOTO1": nf + "-720.webp",
         }
         out = T
         for k, v in rep.items():
