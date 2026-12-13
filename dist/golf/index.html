@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://golf.ofertadorafa.com.br/">
 <meta name="rafa-meta-pixel" content="1086225984433810">
 <meta property="og:image" content="https://golf.ofertadorafa.com.br/assets/carro.jpg">
-<link rel="preload" as="image" href="assets/carro.jpg" imagesrcset="assets/carro-mobile.jpg 760w, assets/carro.jpg 1440w" imagesizes="100vw">
+<link rel="preload" as="image" href="assets/carro.jpg" imagesrcset="assets/carro-mobile.jpg 760w, assets/carro.jpg 1440w" imagesizes="(min-width: 761px) 60vw, 100vw">
 <meta name="theme-color" content="#0e1118">
 <meta property="og:title" content="Achadinhos Golf | Oferta do Rafa">
 <meta property="og:description" content="Peças, iluminação, detalhes de acabamento e upgrades para deixar o Golf do seu jeito. A curadoria chega pelo WhatsApp.">
@@ -86,56 +86,74 @@ h3{font-size:1.1rem;margin-bottom:.5rem}
 @media(max-width:390px){.hero .button{display:flex;width:100%}.models{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 
-dialog{width:min(100% - 32px,460px);padding:1.5rem;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:1rem;box-shadow:0 18px 70px #000a}
-dialog::backdrop{background:#080b12bd}
-dialog h2{font-size:1.9rem;margin-top:.8rem}
-dialog p{color:var(--muted);margin-bottom:1rem}
-dialog .button{display:flex}
-dialog .choice,dialog .cancel{background:transparent;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
-dialog .choice{display:block;text-align:center;margin-top:.9rem}
-dialog .cancel{float:right;padding:.15rem .25rem}
-.model{min-height:60px}
 .top{position:relative;z-index:1;background:#10131b}
-.nav{min-height:70px}
-.top-link{border:1px solid #38596a;border-radius:.65rem;background:#172734;padding:.6rem 1.05rem;color:#e6fff2}
-.hero.wrap{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(550px,48vw,730px);width:100%;max-width:none;overflow:hidden;padding:3.5rem max(24px,calc((100vw - 1160px)/2));margin-bottom:clamp(1.65rem,4vw,3rem);background:#10141d}
-.hero-copy{position:relative;z-index:1;max-width:485px}
-.hero h1{font-size:clamp(3rem,5.4vw,5.6rem);text-transform:uppercase;font-weight:950;font-style:italic;letter-spacing:-.065em;line-height:.96;max-width:11ch;margin:.55rem 0 1.1rem}
-.hero .eyebrow{letter-spacing:.13em}
-.hero .intro{color:#eff4fc;text-shadow:0 1px 8px #030508}
-.visual{position:absolute;inset:0;z-index:-1;pointer-events:none;padding:0}
+.nav{min-height:62px}
+.top-link{border:1px solid #38596a;border-radius:.65rem;background:#172734;padding:.55rem .9rem;color:#e6fff2}
+
+.hero.wrap{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(380px,38vw,500px);width:100%;max-width:none;overflow:hidden;padding:2.5rem max(24px,calc((100vw - 1120px)/2));margin-bottom:clamp(1.25rem,3vw,2.25rem);background:#10141d}
+.hero-copy{position:relative;z-index:1;max-width:min(44vw,470px)}
+.hero h1{font-size:clamp(2.5rem,4vw,4.3rem);text-transform:uppercase;font-weight:950;font-style:italic;letter-spacing:-.055em;line-height:1.01;max-width:14ch;margin:.48rem 0 .8rem}
+.hero .eyebrow{letter-spacing:.11em}
+.hero .intro{color:#e0e8f4}
+.visual{position:absolute;inset:0 0 0 auto;width:min(62vw,1040px);z-index:-1;pointer-events:none;padding:0}
 .photo{position:absolute;inset:0;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
-.photo img{position:static;translate:none;width:100%;height:100%;object-fit:cover;object-position:59% 57%}
-.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10141dfa 0%,#10141de6 26%,#10141d45 51%,transparent 73%),linear-gradient(0deg,#0e1118 0%,transparent 29%)}
-.badge{z-index:1;left:auto;right:max(25px,calc((100vw - 1400px)/2));bottom:34px;width:clamp(80px,9vw,126px);box-shadow:0 7px 24px #0007}
-.button{min-height:64px;padding:.85rem 1.55rem;font-size:clamp(1.04rem,1.7vw,1.27rem);font-weight:900;border-radius:.8rem;box-shadow:0 7px 35px #27e77c22;text-transform:uppercase;letter-spacing:.005em}
-.hero .button{width:min(100%,410px)}
-.products{margin-block:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.8rem}
-.products p{color:var(--muted)}
+.photo img{position:static;translate:none;width:100%;height:100%;object-fit:contain;object-position:right center}
+.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10141d 0%,#10141db8 10%,transparent 33%),linear-gradient(0deg,#10141d 0%,transparent 19%,transparent 88%,#10141d 100%)}
+.badge{z-index:1;left:auto;right:max(20px,calc((100vw - 1400px)/2));bottom:19px;width:clamp(64px,6.5vw,93px);box-shadow:0 7px 24px #0007}
+.button{min-height:62px;padding:.8rem 1.4rem;font-size:clamp(1rem,1.6vw,1.16rem);font-weight:900;border-radius:.8rem;box-shadow:0 7px 26px #27e77c1b;text-transform:uppercase;letter-spacing:.005em}
+.hero .button{width:min(100%,375px)}
+
+.products{margin-block:clamp(1.8rem,4.4vw,3.6rem);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.8rem}
+.products p,.version-tip,.guide-cards p{color:var(--muted)}
 .products figure{margin:0}
 .products img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover;border-radius:.85rem;border:1px solid var(--line);background:var(--panel)}
 .products figcaption{color:var(--muted);font-size:.83rem;margin-top:.45rem}
 .products .items{margin-top:.85rem}
-.toast{max-width:min(345px,calc(100% - 32px));position:fixed;left:16px;bottom:16px;z-index:3;display:flex;align-items:center;gap:.65rem;padding:.65rem .75rem;background:#151b26ed;color:var(--text);border:1px solid #39554f;border-radius:.65rem;box-shadow:0 10px 28px #0007;font-size:.88rem}
+.version-tip{margin:.2rem 0 .75rem}
+.model-guide{margin-top:clamp(2.3rem,6vw,4.5rem)}
+.model-guide .eyebrow{margin-bottom:.55rem}
+.guide-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem}
+.guide-cards article{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem}
+.guide-cards h3{margin-bottom:.45rem;color:var(--accent)}
+.manual{display:inline-block;margin-top:.9rem;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+
+dialog{width:min(calc(100% - 28px),455px);max-height:calc(100% - 32px);padding:1.5rem;color:var(--text);background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:1rem;box-shadow:0 18px 70px #000a;text-align:center;overflow:auto}
+dialog::backdrop{background:#080b12c5}
+dialog h2{font-size:clamp(1.55rem,6vw,2rem);margin:.8rem 0 .6rem}
+dialog p{color:var(--muted);margin-bottom:1rem}
+dialog .button{display:flex;min-height:57px}
+dialog .cancel{position:absolute;right:.6rem;top:.6rem;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);font:650 1.5rem/1 system-ui;cursor:pointer}
+.dialog-logo{display:block;margin:0 auto;border-radius:50%;border:1px solid var(--accent)}
+dialog .choice{display:block;padding:.65rem .2rem;margin-top:.25rem;font-weight:650;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+dialog small{display:block;color:var(--muted);font-size:.82rem}
+
+.dock{display:block;position:fixed;bottom:0;inset-inline:0;z-index:5;border-top:1px solid var(--line);background:#101620f5;padding:8px 16px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -12px 30px #0004}
+.dock-inner{width:min(100%,1120px);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:1.2rem}
+.dock-ident{display:flex;align-items:center;gap:.65rem;font-weight:780;font-size:.92rem;line-height:1.2}
+.dock-ident img{border-radius:50%}
+.dock-ident small{display:block;margin-top:.18rem;font-size:.81rem;color:var(--muted);font-weight:500}
+.dock .button{min-height:51px;min-width:min(42vw,325px)}
+.site .footer{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+.toast{max-width:min(345px,calc(100% - 32px));position:fixed;left:16px;bottom:16px;z-index:4;display:flex;align-items:center;gap:.65rem;padding:.65rem .75rem;background:#151b26f5;color:var(--text);border:1px solid #39554f;border-radius:.65rem;box-shadow:0 10px 28px #0007;font-size:.88rem}
+.dock-visible .toast{bottom:calc(83px + env(safe-area-inset-bottom))}
 .toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #27e77c26;flex:none}
 .toast button{background:transparent;border:0;color:var(--muted);cursor:pointer;padding:3px 7px;font-size:1.15rem}
+
 @media(max-width:760px){
-  .nav{min-height:56px}
-  .top-link{font-size:.82rem;padding:.4rem .65rem}
-  .hero.wrap{min-height:0;flex-direction:column;align-items:stretch;padding:0 0 1.4rem}
-  .visual{order:-1;position:relative;height:clamp(186px,54vw,330px);z-index:auto}
-  .photo img{object-position:77% 61%}
-  .visual::after{background:linear-gradient(0deg,#10141d 0%,transparent 36%)}
-  .badge{width:64px;right:17px;bottom:9px}
-  .hero-copy{position:relative;padding:0 18px;max-width:620px;margin:-6px auto 0;width:100%}
-  .hero h1{font-size:clamp(2.55rem,10vw,4.25rem);max-width:16ch;margin:.4rem 0 .75rem}
-  .hero .intro{font-size:.98rem;margin-bottom:1rem}
-  .hero .button{width:100%}
-  .hero .micro{font-size:.81rem}
-  .button{min-height:58px}
-  .dock .button{min-height:54px}
-  .toast{bottom:83px;font-size:.84rem}
-  .products{grid-template-columns:1fr;gap:.8rem}
+  .nav{min-height:53px}.top-link{font-size:.82rem;padding:.35rem .6rem}
+  .hero.wrap{min-height:0;flex-direction:column;align-items:stretch;padding:0 0 1.25rem;gap:0}
+  .visual{order:-1;position:relative;width:100%;height:clamp(146px,43vw,228px);z-index:auto}
+  .photo img{object-fit:contain;object-position:78% center}
+  .visual::after{background:linear-gradient(0deg,#10141d 0%,transparent 33%)}
+  .badge{width:51px;right:15px;bottom:8px}
+  .hero-copy{padding:0 18px;max-width:620px;margin:-3px auto 0;width:100%}
+  .hero h1{font-size:clamp(2.3rem,8.6vw,3.35rem);max-width:17ch;margin:.35rem 0 .65rem}
+  .hero .intro{font-size:.98rem;margin-bottom:.9rem}
+  .hero .button{width:100%}.hero .micro{font-size:.81rem}
+  .button{min-height:56px}
+  .dock-ident{display:none}.dock .button{width:100%;min-height:52px}
+  .products,.guide-cards{grid-template-columns:1fr;gap:.8rem}
+  .toast{font-size:.84rem}
 }
 </style>
 
@@ -146,13 +164,13 @@ dialog .cancel{float:right;padding:.15rem .25rem}
     <section class="hero wrap" aria-labelledby="titulo">
       <div class="hero-copy">
         <p class="eyebrow">Achadinhos Golf</p>
-        <h1 id="titulo">Quem tem Golf entende.</h1>
+        <h1 id="titulo">Achados pra quem curte Golf</h1>
         <p class="intro">Peças, iluminação, detalhes de acabamento e upgrades para deixar o Golf do seu jeito. A curadoria chega pelo WhatsApp.</p>
         <a class="button" data-invite data-position="hero" href="https://chat.whatsapp.com/Cv1gHbpBDAHDIinAk1ms5S">Entrar no grupo grátis</a>
         <p class="micro">Grupo grátis no WhatsApp · Só admins postam</p>
       </div>
       <div class="visual">
-        <div class="photo"><img src="assets/carro.jpg" srcset="assets/carro-mobile.jpg 760w, assets/carro.jpg 1440w" sizes="100vw" alt="Golf em destaque" width="1122" height="1402" fetchpriority="high"></div>
+        <div class="photo"><img src="assets/carro.jpg" srcset="assets/carro-mobile.jpg 760w, assets/carro.jpg 1440w" sizes="(min-width: 761px) 60vw, 100vw" alt="Golf em destaque" width="1122" height="1402" fetchpriority="high"></div>
         <img class="badge" src="assets/logo.png" alt="" width="108" height="108">
       </div>
     </section>
@@ -165,7 +183,7 @@ dialog .cancel{float:right;padding:.15rem .25rem}
     </section>
     <section class="feature wrap" aria-labelledby="ficha">
       <div><p class="eyebrow">Encontre o que faz sentido pro seu carro</p><h2 id="ficha">Qual é o seu Golf?</h2><p>Escolha a versão para ver exemplos do que procurar no grupo.</p></div>
-      <div class="picker"><div class="versions" aria-label="Versão do carro"><button type="button" data-version="versao-0" aria-controls="versao-0" aria-pressed="true">TSI</button><button type="button" data-version="versao-1" aria-controls="versao-1" aria-pressed="false">GTI</button></div><section class="suggestions" id="versao-0"><h3>O que procurar na versão TSI</h3><ul class="items"><li>Estética e acabamento</li><li>Iluminação e acessórios</li><li>Filtros e kits de revisão</li></ul></section><section class="suggestions" id="versao-1" hidden><h3>O que procurar na versão GTI</h3><ul class="items"><li>Acessórios esportivos</li><li>Detalhes para interior</li><li>Conservação e manutenção</li></ul></section></div>
+      <div class="picker"><div class="versions" aria-label="Versão do carro"><button type="button" data-version="versao-0" aria-controls="versao-0" aria-pressed="true">TSI</button><button type="button" data-version="versao-1" aria-controls="versao-1" aria-pressed="false">GTI</button></div><section class="suggestions" id="versao-0"><h3>O que procurar na versão TSI</h3><p class="version-tip">Busque por geração, motorização e ano-modelo. Comece pelos códigos dos itens de revisão antes de olhar preços.</p><ul class="items"><li>Estética e acabamento</li><li>Iluminação e acessórios</li><li>Filtros e kits de revisão</li></ul></section><section class="suggestions" id="versao-1" hidden><h3>O que procurar na versão GTI</h3><p class="version-tip">Ao procurar acessórios para grade, para-choque ou interior, confira se o anúncio cita o GTI e a geração do seu carro.</p><ul class="items"><li>Acessórios esportivos</li><li>Detalhes para interior</li><li>Conservação e manutenção</li></ul></section></div>
     </section>
     <section class="guide wrap" aria-labelledby="funciona">
       <h2 id="funciona">Como funciona</h2>
@@ -175,9 +193,11 @@ dialog .cancel{float:right;padding:.15rem .25rem}
         <li><strong>Confira e compre pelo Mercado Livre</strong><span>Preço, frete e disponibilidade são os mostrados no anúncio.</span></li>
       </ol>
     </section>
-    <section class="guide wrap" aria-labelledby="compatibilidade">
-      <h2 id="compatibilidade">Antes de comprar, confira se serve</h2>
-      <ul class="checklist"><li>Confira a geração, o ano-modelo e a versão do seu Golf.</li><li>Para iluminação e acabamento, confirme o conector e o encaixe no anúncio.</li><li>Na dúvida, confirme o código da peça com o vendedor antes de comprar.</li></ul>
+<section class="model-guide wrap" aria-labelledby="guia-modelo">
+      <p class="eyebrow">Guia do proprietário</p>
+      <h2 id="guia-modelo">Antes de comprar pro seu Golf</h2>
+      <div class="guide-cards"><article><h3>Comece pela geração</h3><p>Use o ano-modelo e a versão na busca. Para itens de carroceria, compare a dianteira e a traseira do seu Golf com as fotos do anúncio.</p></article><article><h3>Compare iluminação e encaixes</h3><p>Confirme lado, conector, acabamento e tecnologia da peça atual. A aparência do farol sozinha não basta para saber se ele serve.</p></article><article><h3>Acabamento que faz diferença</h3><p>Tapetes, soleiras e detalhes de interior são boas buscas para começar. Veja as medidas e a posição dos pontos de fixação.</p></article></div>
+      <a class="manual" href="https://www.vw.com.br/pt/servicos-e-acessorios/servicos-e-produtos/manuais-e-garantia/manuais.html" target="_blank" rel="noopener noreferrer">Consultar manual da Volkswagen</a>
     </section>
     <section class="faq wrap" aria-labelledby="duvidas">
       <h2 id="duvidas">Perguntas frequentes</h2>
@@ -190,13 +210,20 @@ dialog .cancel{float:right;padding:.15rem .25rem}
     <section class="others wrap" aria-labelledby="outros"><h2 id="outros">Tem outro carro em casa?</h2><div class="models"><a class="model" href="https://jetta.ofertadorafa.com.br/" style="--model-accent:#8bbdff"><span>Achadinhos <strong>Jetta</strong></span></a><a class="model" href="https://cruze.ofertadorafa.com.br/" style="--model-accent:#ffd081"><span>Achadinhos <strong>Cruze</strong></span></a><a class="model" href="https://fusion.ofertadorafa.com.br/" style="--model-accent:#d8aaff"><span>Achadinhos <strong>Ford Fusion</strong></span></a></div></section>
     </main>
     <footer class="footer wrap">Oferta do Rafa · Comunidade independente. Links de afiliado podem gerar comissão sem custo adicional para você.</footer>
-    <div class="dock" hidden><a class="button" data-invite data-position="sticky" href="https://chat.whatsapp.com/Cv1gHbpBDAHDIinAk1ms5S">Entrar no grupo grátis</a></div>
-    </div><dialog id="entrada" aria-labelledby="entrada-titulo">
-      <form method="dialog"><button class="cancel" type="submit" autofocus>Fechar</button></form>
-      <h2 id="entrada-titulo">Você tem Golf?</h2>
-      <p>Abra o convite no WhatsApp. Um admin aprova a entrada.</p>
-      <a class="button" data-confirm="owner" target="_blank" rel="noopener" href="https://chat.whatsapp.com/Cv1gHbpBDAHDIinAk1ms5S">Sim, quero entrar</a>
-      <a class="choice" data-confirm="other" target="_blank" rel="noopener" href="https://chat.whatsapp.com/Cv1gHbpBDAHDIinAk1ms5S">Quero entrar mesmo assim</a>
+    <div class="dock" hidden>
+      <div class="dock-inner">
+        <div class="dock-ident"><img src="assets/logo.png" alt="" width="37" height="37"><span>Achadinhos Golf<small>Grupo grátis no WhatsApp</small></span></div>
+        <a class="button" data-invite data-position="sticky" href="https://chat.whatsapp.com/Cv1gHbpBDAHDIinAk1ms5S">Entrar no grupo grátis</a>
+      </div>
+    </div>
+    </div><dialog id="entrada" aria-labelledby="entrada-titulo" aria-describedby="entrada-descricao">
+      <form method="dialog"><button class="cancel" type="submit" aria-label="Fechar confirmação">×</button></form>
+      <img class="dialog-logo" src="assets/logo.png" alt="" width="68" height="68">
+      <h2 id="entrada-titulo">Você tem um Golf?</h2>
+      <p id="entrada-descricao">Peças, iluminação e detalhes de acabamento para o seu Golf, do TSI ao GTI.</p>
+      <a class="button" data-confirm="owner" target="_blank" rel="noopener" href="https://chat.whatsapp.com/Cv1gHbpBDAHDIinAk1ms5S">Sim, abrir o WhatsApp</a>
+      <a class="choice" data-confirm="other" target="_blank" rel="noopener" href="https://chat.whatsapp.com/Cv1gHbpBDAHDIinAk1ms5S">Tenho outro carro, mas quero entrar</a>
+      <small>Grupo gratuito · Entrada aprovada por um admin</small>
     </dialog><aside class="toast" hidden><span role="status"></span><button type="button" aria-label="Dispensar aviso">×</button></aside><script>const versionButtons = [...document.querySelectorAll('[data-version]')];
 
 for (const button of versionButtons) {
@@ -210,18 +237,24 @@ for (const button of versionButtons) {
 }
 
 const primary = document.querySelector('[data-position="hero"]');
-const footer = document.querySelector('[data-position="footer"]');
 const dock = document.querySelector('.dock');
 
-if (primary && footer && dock && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(() => {
-    const primaryBounds = primary.getBoundingClientRect();
-    const footerBounds = footer.getBoundingClientRect();
-    dock.hidden = primaryBounds.bottom >= 0 ||
-      (footerBounds.top < window.innerHeight - 65 && footerBounds.bottom > 0);
-  });
-  observer.observe(primary);
-  observer.observe(footer);
+if (primary && dock) {
+  const updateDock = () => {
+    const showDock = primary.getBoundingClientRect().bottom <= 0;
+    dock.hidden = !showDock;
+    document.body.classList.toggle('dock-visible', showDock);
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(updateDock);
+    observer.observe(primary);
+  } else {
+    window.addEventListener('scroll', updateDock, {passive: true});
+  }
+  window.addEventListener('resize', updateDock, {passive: true});
+  window.addEventListener('pageshow', updateDock);
+  updateDock();
 }
 
 const productionHosts = new Set([
